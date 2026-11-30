@@ -232,11 +232,12 @@ class CustomDashboard: UIViewController, UICollectionViewDelegate, UICollectionV
                 switch result {
                 case .success(let response):
                     if response.status == true, let details = response.data?.first {
-                        self.menu_details = response.data?.first?.menus
-                    
-//                        self.menu_details?.append(
-//                            MenuDetail(id: 207, name: "Parent Concerns", description: "Used to apply leave")
-//                        )
+                        // Library is appended locally until the API sends it — see LibraryMenuConfig.
+                        self.menu_details = LibraryMenuConfig.appending(to: response.data?.first?.menus)
+
+                        self.menu_details?.append(
+                            MenuDetail(id: 208, name: "Discount", description: "Used to apply leave")
+                        )
                         self.refreshCount = true
                         self.get_MenuCount()
                         self.recentMenuItems = details.frequently_used
@@ -728,7 +729,7 @@ class CustomDashboard: UIViewController, UICollectionViewDelegate, UICollectionV
         MenuStringFile.selectedMenuName = menuName
         // MENU IDs that need navigateOrSchoolList check
         let needSchoolCheck: Set<Int> = [
-            1, 2, 3, 5, 8, 14, 15, 17, 19, 20, 21, 26, 27, 29, 31, 33, 35, 18, 41,202,203,204,205,206,207, /*Menu_id.discountReport*/
+            1, 2, 3, 5, 8, 14, 15, 17, 19, 20, 21, 26, 27, 29, 31, 33, 35, 18, 41,202,203,204,205,206,207, Menu_id.discountReport
         ]
         Menu_id.staffSelectedMenuId = menuId
         // All actions with explicit self
@@ -771,9 +772,10 @@ class CustomDashboard: UIViewController, UICollectionViewDelegate, UICollectionV
             204: { self.MenuRedirect.StaffLeaveRequest(from: self) },
             205: { self.MenuRedirect.buslist(from: self, loginasType: self.loginAsType ?? 0, is_ownbustraking: self.staffDetails?.gps_type == "dhundhoo" ? false : true) },
             206 : { self.MenuRedirect.createClasstestVc(from: self)},
-            207:{self.MenuRedirect.senderconcernListVc(from: self)}
-//            Menu_id.discountReport:{self.MenuRedirect.senderDiscountReportNavigate(from: self)}
-            
+            207:{self.MenuRedirect.senderconcernListVc(from: self)},
+            Menu_id.discountReport:{self.MenuRedirect.senderDiscountReportNavigate(from: self)},
+            Menu_id.library: { self.MenuRedirect.senderLibraryNavigate(from: self) }
+
         ]
  
         

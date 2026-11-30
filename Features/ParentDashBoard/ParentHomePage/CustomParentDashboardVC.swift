@@ -215,7 +215,8 @@ class CustomParentDashboardVC: UIViewController, UICollectionViewDelegate, UICol
                 switch result {
                 case .success(let response):
                     if response.status == true, let details = response.data?.first {
-                        self.menu_details = details.menus ?? []
+                        // Library is appended locally until the API sends it — see LibraryMenuConfig.
+                        self.menu_details = LibraryMenuConfig.appending(to: details.menus)
                         self.recentMenuItems = details.frequently_used
                         self.MenuCollection.reloadData()
                         self.refreshCount = true
@@ -223,7 +224,7 @@ class CustomParentDashboardVC: UIViewController, UICollectionViewDelegate, UICol
                         self.filteredRecentMenu = details.frequently_used ?? []
                         
                         self.pagecontroller.numberOfPages = details.frequently_used?.count ?? 0
-                        self.filteredMenu = details.menus ?? []
+                        self.filteredMenu = self.menu_details
 //                        self.filteredMenu.append(
 //                            MenuDetail(id: 207, name: "Parent Concerns", description: "Used to apply leave")
 //                        )
@@ -663,7 +664,9 @@ class CustomParentDashboardVC: UIViewController, UICollectionViewDelegate, UICol
             MenuRedirect.resiverClassTestVc(from: self)
         case 207:
             MenuRedirect.resiverconcernListVc(from: self, is_comefromNoti: comeFormNotification)
-            
+        case Menu_id.library:
+            MenuRedirect.receiverLibraryNavigate(from: self)
+
         default:
             let alert = UIAlertController(
                 title: nil,

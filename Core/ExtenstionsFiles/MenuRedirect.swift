@@ -66,9 +66,11 @@ class MenuRedirectHandler {
         MenuImage(id: 205, name: "Live Bus Tracking"),
         MenuImage(id: 206, name: "DailyWeekly Test"),
         MenuImage(id: 207, name: "Parent Concerns"),
-        MenuImage(id: Menu_id.discountReport, name: "finance")
-        
-        
+        MenuImage(id: Menu_id.discountReport, name: "finance"),
+        // TODO: swap in a dedicated Library icon once design provides one.
+        MenuImage(id: Menu_id.library, name: "Notice Board")
+
+
     ]
     
     var receiverItems : [String] = [ MenuStringFile.Communication,ReceiverMenuItems.Homework ,ReceiverMenuItems.ExamTest,ReceiverMenuItems.ExamMarks,ReceiverMenuItems.ImagePdf,ReceiverMenuItems.Video,ReceiverMenuItems.NoticeBoard,ReceiverMenuItems.Assignment,ReceiverMenuItems.OnlineMeeting,ReceiverMenuItems.AttendanceReport,ReceiverMenuItems.EventsHolidays,ReceiverMenuItems.RequestLeave,ReceiverMenuItems.FeeDetails,ReceiverMenuItems.InteractionWithStaff,ReceiverMenuItems.QuizExam,ReceiverMenuItems.LSRW,ReceiverMenuItems.ClassTimetable,ReceiverMenuItems.CertificateRequest,ReceiverMenuItems.PTM,ReceiverMenuItems.Map]
@@ -192,6 +194,26 @@ class MenuRedirectHandler {
     
     func senderDiscountReportNavigate(from viewController: UIViewController) {
         let vc = DiscountReportVC(nibName: nil, bundle: nil)
+        vc.modalPresentationStyle = .fullScreen
+        viewController.present(vc, animated: true)
+    }
+
+    /// School side Library: staff issued books + the two reports.
+    /// The audience is fixed here, so the module never shows a student / staff
+    /// switch — the staff token decides what the API returns.
+    func senderLibraryNavigate(from viewController: UIViewController) {
+        let vc = LibraryHomeVC(nibName: nil, bundle: nil)
+        vc.audience = .staff
+        vc.token = UserDefaultFileManager.get_staff_Details()?.access_token ?? ""
+        vc.modalPresentationStyle = .fullScreen
+        viewController.present(vc, animated: true)
+    }
+
+    /// Parent side Library: the child's issued books + the two reports.
+    func receiverLibraryNavigate(from viewController: UIViewController) {
+        let vc = LibraryHomeVC(nibName: nil, bundle: nil)
+        vc.audience = .students
+        vc.token = UserDefaultFileManager.get_child_Details()?.access_token ?? ""
         vc.modalPresentationStyle = .fullScreen
         viewController.present(vc, animated: true)
     }

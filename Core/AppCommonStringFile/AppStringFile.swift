@@ -169,7 +169,7 @@ struct AlertstringFile{
     static let are_yousure_youWant_to_send_Notice = "Are you sure you want to send this Notice?"
     static let are_yousure_youWant_to_send_emergency_voiceMessage = "Are you sure you want to send this Emergency voice message? note: this will send to all your contacts"
     static let send_voice_after_10_pm_question = "Do you want to send this voice message beyond 10 PM?"
-    static let after_10_pm_voice_responsibility_note = "Note : If the voice message is sent after 10 PM, your school management will be responsible for the after 10 PM voice message."
+    static let after_10_pm_voice_responsibility_note = "If a voice message is sent after 10:00 PM, the school management will be held responsible for the message sent after that time."
     static let Proceed = "Proceed"
     static let ConfirmLeave = "Are you sure want to "
     static let ConfirmLogout = "Are you sure you want to Logout"

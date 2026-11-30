@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="LibraryBookDetailCardView" customModule="School_Chimes" customModuleProvider="target">
+            <connections>
+                <outlet property="chipsStackView" destination="bdChips" id="bdConnChips"/>
+                <outlet property="contentView" destination="bdRoot" id="bdConnRoot"/>
+                <outlet property="coverInitialsLabel" destination="bdCoverText" id="bdConnCoverText"/>
+                <outlet property="coverView" destination="bdCover" id="bdConnCover"/>
+                <outlet property="datesStripView" destination="bdStrip" id="bdConnStrip"/>
+                <outlet property="detailsCaptionLabel" destination="bdDetailsCap" id="bdConnDetailsCap"/>
+                <outlet property="detailsStackView" destination="bdDetailsStack" id="bdConnDetails"/>
+                <outlet property="dueValueLabel" destination="bdDueVal" id="bdConnDue"/>
+                <outlet property="issuedValueLabel" destination="bdIssuedVal" id="bdConnIssued"/>
+                <outlet property="nameLabel" destination="bdName" id="bdConnName"/>
+                <outlet property="refLabel" destination="bdRef" id="bdConnRef"/>
+                <outlet property="timeLeftValueLabel" destination="bdTimeVal" id="bdConnTime"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="bdRoot">
+            <rect key="frame" x="0.0" y="0.0" width="361" height="520"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="bdStack">
+                    <rect key="frame" x="16" y="16" width="329" height="488"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="bdTopRow">
+                            <rect key="frame" x="0.0" y="0.0" width="329" height="86"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bdCover" userLabel="Cover">
+                                    <rect key="frame" x="0.0" y="0.0" width="62" height="86"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="ST" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bdCoverText">
+                                            <rect key="frame" x="10" y="12" width="42" height="16"/>
+                                            <fontDescription key="fontDescription" type="system" weight="bold" pointSize="13"/>
+                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bdCoverLine" userLabel="Spine Line">
+                                            <rect key="frame" x="12" y="66" width="30" height="3"/>
+                                            <color key="backgroundColor" white="1" alpha="0.59999999999999998" colorSpace="calibratedWhite"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="3" id="bdCoverLineH"/>
+                                                <constraint firstAttribute="width" constant="30" id="bdCoverLineW"/>
+                                            </constraints>
+                                        </view>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="62" id="bdCoverW"/>
+                                        <constraint firstAttribute="height" constant="86" id="bdCoverH"/>
+                                        <constraint firstItem="bdCoverText" firstAttribute="top" secondItem="bdCover" secondAttribute="top" constant="12" id="bdCoverTextTop"/>
+                                        <constraint firstItem="bdCoverText" firstAttribute="leading" secondItem="bdCover" secondAttribute="leading" constant="10" id="bdCoverTextLead"/>
+                                        <constraint firstAttribute="trailing" secondItem="bdCoverText" secondAttribute="trailing" constant="10" id="bdCoverTextTrail"/>
+                                        <constraint firstItem="bdCoverLine" firstAttribute="leading" secondItem="bdCover" secondAttribute="leading" constant="12" id="bdCoverLineLead"/>
+                                        <constraint firstAttribute="bottom" secondItem="bdCoverLine" secondAttribute="bottom" constant="17" id="bdCoverLineBottom"/>
+                                    </constraints>
+                                </view>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="bdTitleStack">
+                                    <rect key="frame" x="76" y="0.0" width="253" height="80"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Story book tamil" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bdName">
+                                            <rect key="frame" x="0.0" y="0.0" width="180" height="26"/>
+                                            <fontDescription key="fontDescription" type="system" weight="bold" pointSize="20"/>
+                                            <color key="textColor" systemColor="labelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="313-ST-ST-TA1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bdRef">
+                                            <rect key="frame" x="0.0" y="32" width="150" height="18"/>
+                                            <fontDescription key="fontDescription" name="Menlo-Regular" family="Menlo" pointSize="13"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <stackView opaque="NO" contentMode="scaleToFill" alignment="leading" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="bdChips">
+                                            <rect key="frame" x="0.0" y="56" width="253" height="24"/>
+                                        </stackView>
+                                    </subviews>
+                                </stackView>
+                            </subviews>
+                        </stackView>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bdStrip" userLabel="Dates Strip">
+                            <rect key="frame" x="0.0" y="100" width="329" height="62"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="bdStripStack">
+                                    <rect key="frame" x="14" y="12" width="301" height="38"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="bdIssuedCol">
+                                            <rect key="frame" x="0.0" y="0.0" width="95" height="38"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Issued on" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bdIssuedCap" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="95" height="16"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="21 Nov 2026" textAlignment="natural" lineBreakMode="tailTruncation" minimumFontSize="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bdIssuedVal">
+                                                    <rect key="frame" x="0.0" y="19" width="95" height="19"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15"/>
+                                                    <color key="textColor" systemColor="labelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="bdDueCol">
+                                            <rect key="frame" x="103" y="0.0" width="95" height="38"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Due on" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bdDueCap" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="95" height="16"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="20 Dec 2026" textAlignment="natural" lineBreakMode="tailTruncation" minimumFontSize="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bdDueVal">
+                                                    <rect key="frame" x="0.0" y="19" width="95" height="19"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15"/>
+                                                    <color key="textColor" systemColor="labelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="bdTimeCol">
+                                            <rect key="frame" x="206" y="0.0" width="95" height="38"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Time left" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bdTimeCap" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="95" height="16"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="29 days" textAlignment="natural" lineBreakMode="tailTruncation" minimumFontSize="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bdTimeVal">
+                                                    <rect key="frame" x="0.0" y="19" width="95" height="19"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="15"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                </stackView>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="bdStripStack" firstAttribute="top" secondItem="bdStrip" secondAttribute="top" constant="12" id="bdStripTop"/>
+                                <constraint firstItem="bdStripStack" firstAttribute="leading" secondItem="bdStrip" secondAttribute="leading" constant="14" id="bdStripLead"/>
+                                <constraint firstAttribute="trailing" secondItem="bdStripStack" secondAttribute="trailing" constant="14" id="bdStripTrail"/>
+                                <constraint firstAttribute="bottom" secondItem="bdStripStack" secondAttribute="bottom" constant="12" id="bdStripBottom"/>
+                            </constraints>
+                        </view>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="BOOK DETAILS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bdDetailsCap">
+                            <rect key="frame" x="0.0" y="176" width="329" height="15"/>
+                            <fontDescription key="fontDescription" type="system" weight="bold" pointSize="12"/>
+                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="bdDetailsStack">
+                            <rect key="frame" x="0.0" y="205" width="329" height="283"/>
+                        </stackView>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="bdStack" firstAttribute="top" secondItem="bdRoot" secondAttribute="top" constant="16" id="bdStackTop"/>
+                <constraint firstItem="bdStack" firstAttribute="leading" secondItem="bdRoot" secondAttribute="leading" constant="16" id="bdStackLead"/>
+                <constraint firstAttribute="trailing" secondItem="bdStack" secondAttribute="trailing" constant="16" id="bdStackTrail"/>
+                <constraint firstAttribute="bottom" secondItem="bdStack" secondAttribute="bottom" constant="16" id="bdStackBottom"/>
+            </constraints>
+            <point key="canvasLocation" x="138" y="120"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="labelColor">
+            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemGroupedBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

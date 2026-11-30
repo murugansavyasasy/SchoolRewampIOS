@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="LibraryHomeVC" customModule="School_Chimes" customModuleProvider="target">
+            <connections>
+                <outlet property="backButton" destination="backBtn" id="cBack"/>
+                <outlet property="fineIconTileView" destination="fineTile" id="cFineTile"/>
+                <outlet property="fineRowView" destination="fineRowBtn" id="cFineRow"/>
+                <outlet property="transactionIconTileView" destination="trxTile" id="cTrxTile"/>
+                <outlet property="transactionRowView" destination="trxRowBtn" id="cTrxRow"/>
+                <outlet property="headerView" destination="headerView" id="cHeader"/>
+                <outlet property="issuedDetailLabel" destination="tileDetail" id="cTileDetail"/>
+                <outlet property="issuedIconImageView" destination="tileIcon" id="cTileIcon"/>
+                <outlet property="issuedIconTileView" destination="tileIconBg" id="cTileIconBg"/>
+                <outlet property="issuedOverdueBadge" destination="tileBadge" id="cTileBadge"/>
+                <outlet property="issuedTileView" destination="issuedTile" id="cIssuedTile"/>
+                <outlet property="issuedTitleLabel" destination="tileTitle" id="cTileTitle"/>
+                <outlet property="reportsCardView" destination="reportsCard" id="cReports"/>
+                <outlet property="statBarOnLoanView" destination="barTrack" id="cBarTrack"/>
+                <outlet property="statBarOverdueView" destination="barOverdue" id="cBarOverdue"/>
+                <outlet property="statBarOverdueWidth" destination="barOverdueW" id="cBarOverdueW"/>
+                <outlet property="statCardView" destination="statCard" id="cStatCard"/>
+                <outlet property="statCountLabel" destination="statCount" id="cStatCount"/>
+                <outlet property="statLegendOnLoanLabel" destination="legendOnLoan" id="cLegendLoan"/>
+                <outlet property="statLegendOverdueLabel" destination="legendOverdue" id="cLegendOver"/>
+                <outlet property="statOverdueBadge" destination="statBadge" id="cStatBadge"/>
+                <outlet property="statUnitLabel" destination="statUnit" id="cStatUnit"/>
+                <outlet property="subtitleLabel" destination="subtitleLbl" id="cSubtitle"/>
+                <outlet property="titleLabel" destination="titleLbl" id="cTitle"/>
+                <outlet property="view" destination="rootView" id="cView"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="rootView">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="headerView" userLabel="Header" customClass="BottomRoundedView" customModule="School_Chimes" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="330"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="headerStack">
+                            <rect key="frame" x="20" y="69" width="353" height="241"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="backBtn">
+                                    <rect key="frame" x="0.0" y="0.0" width="353" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="34" id="backBtnH"/>
+                                    </constraints>
+                                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <state key="normal" image="chevron.backward" catalog="system">
+                                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" scale="large" weight="bold"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="backAction:" destination="-1" eventType="touchUpInside" id="backBtnAction"/>
+                                    </connections>
+                                </button>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Library" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="titleLbl">
+                                    <rect key="frame" x="0.0" y="40" width="353" height="41"/>
+                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="34"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Books on loan, returns and fines" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="subtitleLbl">
+                                    <rect key="frame" x="0.0" y="87" width="353" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <color key="textColor" white="1" alpha="0.89999999999999991" colorSpace="calibratedWhite"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="statCard" userLabel="Stat Card">
+                                    <rect key="frame" x="0.0" y="117" width="353" height="124"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="statStack">
+                                            <rect key="frame" x="16" y="16" width="321" height="92"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="BOOKS OUT NOW" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="statCaption" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="321" height="15"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="12"/>
+                                                    <color key="textColor" white="1" alpha="0.80000000000000004" colorSpace="calibratedWhite"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="bottom" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="statCountRow">
+                                                    <rect key="frame" x="0.0" y="21" width="321" height="42"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="3" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="statCount">
+                                                            <rect key="frame" x="0.0" y="0.0" width="26" height="42"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="bold" pointSize="36"/>
+                                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="books" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="statUnit">
+                                                            <rect key="frame" x="34" y="13" width="44" height="24"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="19"/>
+                                                            <color key="textColor" white="1" alpha="0.94999999999999996" colorSpace="calibratedWhite"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="statSpacer" userLabel="Spacer">
+                                                            <rect key="frame" x="86" y="0.0" width="130" height="42"/>
+                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </view>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="751" horizontalCompressionResistancePriority="751" text="1 overdue" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="statBadge" customClass="LibraryBadgeLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                            <rect key="frame" x="224" y="9" width="97" height="24"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="bold" pointSize="13"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="barTrack" userLabel="Bar Track">
+                                                    <rect key="frame" x="0.0" y="69" width="321" height="8"/>
+                                                    <subviews>
+                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="barOverdue" userLabel="Overdue Slice">
+                                                            <rect key="frame" x="221" y="0.0" width="100" height="8"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="100" id="barOverdueW"/>
+                                                            </constraints>
+                                                        </view>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="8" id="barTrackH"/>
+                                                        <constraint firstItem="barOverdue" firstAttribute="top" secondItem="barTrack" secondAttribute="top" id="barOvTop"/>
+                                                        <constraint firstAttribute="bottom" secondItem="barOverdue" secondAttribute="bottom" id="barOvBottom"/>
+                                                        <constraint firstAttribute="trailing" secondItem="barOverdue" secondAttribute="trailing" id="barOvTrail"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="legendRow">
+                                                    <rect key="frame" x="0.0" y="85" width="321" height="17"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="2 on loan" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="legendOnLoan">
+                                                            <rect key="frame" x="0.0" y="0.0" width="75" height="17"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            <color key="textColor" white="1" alpha="0.84999999999999998" colorSpace="calibratedWhite"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="1 overdue" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="legendOverdue">
+                                                            <rect key="frame" x="91" y="0.0" width="78" height="17"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            <color key="textColor" red="1" green="0.80000000000000004" blue="0.59999999999999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="legendSpacer" userLabel="Spacer">
+                                                            <rect key="frame" x="185" y="0.0" width="136" height="17"/>
+                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </view>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="statStack" firstAttribute="top" secondItem="statCard" secondAttribute="top" constant="16" id="statStackTop"/>
+                                        <constraint firstItem="statStack" firstAttribute="leading" secondItem="statCard" secondAttribute="leading" constant="16" id="statStackLead"/>
+                                        <constraint firstAttribute="trailing" secondItem="statStack" secondAttribute="trailing" constant="16" id="statStackTrail"/>
+                                        <constraint firstAttribute="bottom" secondItem="statStack" secondAttribute="bottom" constant="16" id="statStackBottom"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" name="BackGroundClr"/>
+                    <constraints>
+                        <constraint firstItem="headerStack" firstAttribute="leading" secondItem="headerView" secondAttribute="leading" constant="20" id="headerStackLead"/>
+                        <constraint firstAttribute="trailing" secondItem="headerStack" secondAttribute="trailing" constant="20" id="headerStackTrail"/>
+                        <constraint firstAttribute="bottom" secondItem="headerStack" secondAttribute="bottom" constant="20" id="headerStackBottom"/>
+                    </constraints>
+                </view>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="scroll">
+                    <rect key="frame" x="0.0" y="330" width="393" height="522"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="contentStack">
+                            <rect key="frame" x="16" y="18" width="361" height="300"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="ISSUED BOOKS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="issuedCaption" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="0.0" width="361" height="15"/>
+                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="12"/>
+                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="issuedTile" userLabel="Issued Tile">
+                                    <rect key="frame" x="0.0" y="21" width="361" height="116"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="tileRow">
+                                            <rect key="frame" x="16" y="16" width="329" height="84"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tileIconBg" userLabel="Icon Tile">
+                                                    <rect key="frame" x="0.0" y="16" width="52" height="52"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="graduationcap.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="tileIcon">
+                                                            <rect key="frame" x="14" y="14" width="24" height="24"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="24" id="tileIconW"/>
+                                                                <constraint firstAttribute="height" constant="24" id="tileIconH"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="52" id="tileIconBgW"/>
+                                                        <constraint firstAttribute="height" constant="52" id="tileIconBgH"/>
+                                                        <constraint firstItem="tileIcon" firstAttribute="centerX" secondItem="tileIconBg" secondAttribute="centerX" id="tileIconX"/>
+                                                        <constraint firstItem="tileIcon" firstAttribute="centerY" secondItem="tileIconBg" secondAttribute="centerY" id="tileIconY"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="tileTextStack">
+                                                    <rect key="frame" x="66" y="0.0" width="231" height="84"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Students" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tileTitle">
+                                                            <rect key="frame" x="0.0" y="0.0" width="80" height="24"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="bold" pointSize="19"/>
+                                                            <color key="textColor" systemColor="labelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="2 books · 2 students" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tileDetail">
+                                                            <rect key="frame" x="0.0" y="28" width="160" height="18"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="1 overdue" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tileBadge" customClass="LibraryBadgeLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                            <rect key="frame" x="0.0" y="50" width="88" height="24"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="tileChevron">
+                                                    <rect key="frame" x="311" y="33" width="18" height="18"/>
+                                                    <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="18" id="tileChevW"/>
+                                                        <constraint firstAttribute="height" constant="18" id="tileChevH"/>
+                                                    </constraints>
+                                                </imageView>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                    <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                    <constraints>
+                                        <constraint firstItem="tileRow" firstAttribute="top" secondItem="issuedTile" secondAttribute="top" constant="16" id="tileRowTop"/>
+                                        <constraint firstItem="tileRow" firstAttribute="leading" secondItem="issuedTile" secondAttribute="leading" constant="16" id="tileRowLead"/>
+                                        <constraint firstAttribute="trailing" secondItem="tileRow" secondAttribute="trailing" constant="16" id="tileRowTrail"/>
+                                        <constraint firstAttribute="bottom" secondItem="tileRow" secondAttribute="bottom" constant="16" id="tileRowBottom"/>
+                                    </constraints>
+                                </view>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="REPORTS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="reportsCaption" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="147" width="361" height="15"/>
+                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="12"/>
+                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="reportsCard" userLabel="Reports Card">
+                                    <rect key="frame" x="0.0" y="168" width="361" height="132"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="reportsStack">
+                                            <rect key="frame" x="0.0" y="0.0" width="361" height="132"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="trxRowBtn" userLabel="Transaction Row">
+                                                    <rect key="frame" x="0.0" y="0.0" width="361" height="66"/>
+                                                    <subviews>
+                                                        <view contentMode="scaleToFill" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxTile" userLabel="Icon Tile">
+                                                            <rect key="frame" x="16" y="15" width="36" height="36"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="clock.arrow.circlepath" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="trxIcon">
+                                                                    <rect key="frame" x="9" y="9" width="18" height="18"/>
+                                                                    <color key="tintColor" systemColor="labelColor"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="18" id="trxIconW"/>
+                                                                        <constraint firstAttribute="height" constant="18" id="trxIconH"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                            </subviews>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="36" id="trxTileW"/>
+                                                                <constraint firstAttribute="height" constant="36" id="trxTileH"/>
+                                                                <constraint firstItem="trxIcon" firstAttribute="centerX" secondItem="trxTile" secondAttribute="centerX" id="trxIconX"/>
+                                                                <constraint firstItem="trxIcon" firstAttribute="centerY" secondItem="trxTile" secondAttribute="centerY" id="trxIconY"/>
+                                                            </constraints>
+                                                        </view>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" userInteractionEnabled="NO" alignment="leading" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="trxTextStack">
+                                                            <rect key="frame" x="64" y="13" width="265" height="40"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Transaction history" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxRowTitle" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="150" height="20"/>
+                                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                    <color key="textColor" systemColor="labelColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Issues, renewals, returns and lost books" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxRowSub" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                                    <rect key="frame" x="0.0" y="22" width="265" height="18"/>
+                                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="trxChevron">
+                                                            <rect key="frame" x="329" y="24" width="16" height="18"/>
+                                                            <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="16" id="trxChevW"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="66" id="trxRowH"/>
+                                                        <constraint firstItem="trxTile" firstAttribute="leading" secondItem="trxRowBtn" secondAttribute="leading" constant="16" id="trxTileLead"/>
+                                                        <constraint firstItem="trxTile" firstAttribute="centerY" secondItem="trxRowBtn" secondAttribute="centerY" id="trxTileY"/>
+                                                        <constraint firstItem="trxTextStack" firstAttribute="leading" secondItem="trxTile" secondAttribute="trailing" constant="12" id="trxTextLead"/>
+                                                        <constraint firstItem="trxTextStack" firstAttribute="centerY" secondItem="trxRowBtn" secondAttribute="centerY" id="trxTextY"/>
+                                                        <constraint firstItem="trxChevron" firstAttribute="leading" secondItem="trxTextStack" secondAttribute="trailing" constant="12" id="trxChevLead"/>
+                                                        <constraint firstAttribute="trailing" secondItem="trxChevron" secondAttribute="trailing" constant="16" id="trxChevTrail"/>
+                                                        <constraint firstItem="trxChevron" firstAttribute="centerY" secondItem="trxRowBtn" secondAttribute="centerY" id="trxChevY"/>
+                                                    </constraints>
+                                                </view>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="reportsDivider" userLabel="Divider">
+                                                    <rect key="frame" x="0.0" y="66" width="361" height="1"/>
+                                                    <color key="backgroundColor" systemColor="separatorColor"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="1" id="reportsDividerH"/>
+                                                    </constraints>
+                                                </view>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fineRowBtn" userLabel="Fine Row">
+                                                    <rect key="frame" x="0.0" y="67" width="361" height="65"/>
+                                                    <subviews>
+                                                        <view contentMode="scaleToFill" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fineTile" userLabel="Icon Tile">
+                                                            <rect key="frame" x="16" y="15" width="36" height="36"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="doc.text" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="fineIcon">
+                                                                    <rect key="frame" x="9" y="9" width="18" height="18"/>
+                                                                    <color key="tintColor" systemColor="labelColor"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="18" id="fineIconW"/>
+                                                                        <constraint firstAttribute="height" constant="18" id="fineIconH"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                            </subviews>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="36" id="fineTileW"/>
+                                                                <constraint firstAttribute="height" constant="36" id="fineTileH"/>
+                                                                <constraint firstItem="fineIcon" firstAttribute="centerX" secondItem="fineTile" secondAttribute="centerX" id="fineIconX"/>
+                                                                <constraint firstItem="fineIcon" firstAttribute="centerY" secondItem="fineTile" secondAttribute="centerY" id="fineIconY"/>
+                                                            </constraints>
+                                                        </view>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" userInteractionEnabled="NO" alignment="leading" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="fineTextStack">
+                                                            <rect key="frame" x="64" y="13" width="265" height="40"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Fine report" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fineRowTitle" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="100" height="20"/>
+                                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                    <color key="textColor" systemColor="labelColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Fines collected and discounts given" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fineRowSub" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                                    <rect key="frame" x="0.0" y="22" width="265" height="18"/>
+                                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="fineChevron">
+                                                            <rect key="frame" x="329" y="24" width="16" height="18"/>
+                                                            <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="16" id="fineChevW"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="65" id="fineRowH"/>
+                                                        <constraint firstItem="fineTile" firstAttribute="leading" secondItem="fineRowBtn" secondAttribute="leading" constant="16" id="fineTileLead"/>
+                                                        <constraint firstItem="fineTile" firstAttribute="centerY" secondItem="fineRowBtn" secondAttribute="centerY" id="fineTileY"/>
+                                                        <constraint firstItem="fineTextStack" firstAttribute="leading" secondItem="fineTile" secondAttribute="trailing" constant="12" id="fineTextLead"/>
+                                                        <constraint firstItem="fineTextStack" firstAttribute="centerY" secondItem="fineRowBtn" secondAttribute="centerY" id="fineTextY"/>
+                                                        <constraint firstItem="fineChevron" firstAttribute="leading" secondItem="fineTextStack" secondAttribute="trailing" constant="12" id="fineChevLead"/>
+                                                        <constraint firstAttribute="trailing" secondItem="fineChevron" secondAttribute="trailing" constant="16" id="fineChevTrail"/>
+                                                        <constraint firstItem="fineChevron" firstAttribute="centerY" secondItem="fineRowBtn" secondAttribute="centerY" id="fineChevY"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                    <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                    <constraints>
+                                        <constraint firstItem="reportsStack" firstAttribute="top" secondItem="reportsCard" secondAttribute="top" id="reportsStackTop"/>
+                                        <constraint firstItem="reportsStack" firstAttribute="leading" secondItem="reportsCard" secondAttribute="leading" id="reportsStackLead"/>
+                                        <constraint firstAttribute="trailing" secondItem="reportsStack" secondAttribute="trailing" id="reportsStackTrail"/>
+                                        <constraint firstAttribute="bottom" secondItem="reportsStack" secondAttribute="bottom" id="reportsStackBottom"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstItem="contentStack" firstAttribute="top" secondItem="scroll" secondAttribute="top" constant="18" id="csTop"/>
+                        <constraint firstItem="contentStack" firstAttribute="leading" secondItem="scroll" secondAttribute="leading" constant="16" id="csLead"/>
+                        <constraint firstAttribute="trailing" secondItem="contentStack" secondAttribute="trailing" constant="16" id="csTrail"/>
+                        <constraint firstAttribute="bottom" secondItem="contentStack" secondAttribute="bottom" constant="24" id="csBottom"/>
+                        <constraint firstItem="contentStack" firstAttribute="width" secondItem="scroll" secondAttribute="width" constant="-32" id="csWidth"/>
+                    </constraints>
+                </scrollView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="rootSafeArea"/>
+            <color key="backgroundColor" red="0.96470599999999995" green="0.972549" blue="0.98431400000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="headerView" firstAttribute="top" secondItem="rootView" secondAttribute="top" id="headerTop"/>
+                <constraint firstItem="headerView" firstAttribute="leading" secondItem="rootView" secondAttribute="leading" id="headerLead"/>
+                <constraint firstAttribute="trailing" secondItem="headerView" secondAttribute="trailing" id="headerTrail"/>
+                <constraint firstItem="headerStack" firstAttribute="top" secondItem="rootSafeArea" secondAttribute="top" constant="10" id="headerStackTop"/>
+                <constraint firstItem="scroll" firstAttribute="top" secondItem="headerView" secondAttribute="bottom" id="scrollTop"/>
+                <constraint firstItem="scroll" firstAttribute="leading" secondItem="rootView" secondAttribute="leading" id="scrollLead"/>
+                <constraint firstAttribute="trailing" secondItem="scroll" secondAttribute="trailing" id="scrollTrail"/>
+                <constraint firstAttribute="bottom" secondItem="scroll" secondAttribute="bottom" id="scrollBottom"/>
+            </constraints>
+            <point key="canvasLocation" x="138" y="20"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="chevron.backward" catalog="system" width="93" height="128"/>
+        <image name="chevron.right" catalog="system" width="86" height="128"/>
+        <image name="clock.arrow.circlepath" catalog="system" width="128" height="116"/>
+        <image name="doc.text" catalog="system" width="110" height="128"/>
+        <image name="graduationcap.fill" catalog="system" width="128" height="100"/>
+        <namedColor name="BackGroundClr">
+            <color red="0.21600000560283661" green="0.49000000953674316" blue="0.95699998736381531" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="labelColor">
+            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemGroupedBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="separatorColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.28999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.29999999999999999" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

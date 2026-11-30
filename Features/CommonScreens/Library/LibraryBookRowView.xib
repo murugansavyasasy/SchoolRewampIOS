@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="LibraryBookRowView" customModule="School_Chimes" customModuleProvider="target">
+            <connections>
+                <outlet property="contentView" destination="rowRoot" id="rConnContent"/>
+                <outlet property="dueLabel" destination="rowDue" id="rConnDue"/>
+                <outlet property="nameLabel" destination="rowName" id="rConnName"/>
+                <outlet property="refLabel" destination="rowRef" id="rConnRef"/>
+                <outlet property="spineInitialsLabel" destination="rowSpineText" id="rConnSpineText"/>
+                <outlet property="spineView" destination="rowSpine" id="rConnSpine"/>
+                <outlet property="statusBadgeLabel" destination="rowBadge" id="rConnBadge"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="rowRoot">
+            <rect key="frame" x="0.0" y="0.0" width="311" height="92"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rowStack">
+                    <rect key="frame" x="16" y="12" width="279" height="68"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rowSpine" userLabel="Book Spine">
+                            <rect key="frame" x="0.0" y="0.0" width="44" height="56"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="TY" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rowSpineText">
+                                    <rect key="frame" x="0.0" y="14" width="44" height="15"/>
+                                    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="12"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rowSpineLine" userLabel="Spine Line">
+                                    <rect key="frame" x="12" y="37" width="20" height="2"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="2" id="spineLineH"/>
+                                        <constraint firstAttribute="width" constant="20" id="spineLineW"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="44" id="rowSpineW"/>
+                                <constraint firstAttribute="height" constant="56" id="rowSpineH"/>
+                                <constraint firstItem="rowSpineText" firstAttribute="leading" secondItem="rowSpine" secondAttribute="leading" id="spineTextLead"/>
+                                <constraint firstAttribute="trailing" secondItem="rowSpineText" secondAttribute="trailing" id="spineTextTrail"/>
+                                <constraint firstItem="rowSpineText" firstAttribute="centerY" secondItem="rowSpine" secondAttribute="centerY" constant="-6" id="spineTextY"/>
+                                <constraint firstItem="rowSpineLine" firstAttribute="centerX" secondItem="rowSpine" secondAttribute="centerX" id="spineLineX"/>
+                                <constraint firstItem="rowSpineLine" firstAttribute="top" secondItem="rowSpineText" secondAttribute="bottom" constant="8" id="spineLineTop"/>
+                            </constraints>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                    <real key="value" value="8"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </view>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="rowTextStack">
+                            <rect key="frame" x="56" y="0.0" width="223" height="68"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="tyry" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rowName">
+                                    <rect key="frame" x="0.0" y="0.0" width="60" height="21"/>
+                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="4482-TY-AC-EN2" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rowRef">
+                                    <rect key="frame" x="0.0" y="25" width="140" height="16"/>
+                                    <fontDescription key="fontDescription" name="Menlo-Regular" family="Menlo" pointSize="12"/>
+                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rowDueRow">
+                                    <rect key="frame" x="0.0" y="45" width="223" height="23"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="Due 11 Jul 2026" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rowDue">
+                                            <rect key="frame" x="0.0" y="2" width="113" height="18"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="751" horizontalCompressionResistancePriority="751" text="Overdue · 133 days" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rowBadge" customClass="LibraryBadgeLabel" customModule="School_Chimes" customModuleProvider="target">
+                                            <rect key="frame" x="121" y="0.0" width="102" height="23"/>
+                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </stackView>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="rowStack" firstAttribute="top" secondItem="rowRoot" secondAttribute="top" constant="12" id="rowStackTop"/>
+                <constraint firstItem="rowStack" firstAttribute="leading" secondItem="rowRoot" secondAttribute="leading" constant="16" id="rowStackLead"/>
+                <constraint firstAttribute="trailing" secondItem="rowStack" secondAttribute="trailing" constant="16" id="rowStackTrail"/>
+                <constraint firstAttribute="bottom" secondItem="rowStack" secondAttribute="bottom" constant="12" id="rowStackBottom"/>
+            </constraints>
+            <point key="canvasLocation" x="138" y="120"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="labelColor">
+            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

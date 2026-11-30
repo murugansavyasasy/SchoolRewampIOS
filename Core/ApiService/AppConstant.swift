@@ -205,6 +205,12 @@ struct ServiceUrl{
     static let lms_api_quiz_update = "lms/api/quiz/update"
     static let lms_api_quiz_delete_question = "lms/api/quiz/delete-question"
     static let update_notification_call_log = "comm/api/voice/update-notification-call-log"
+    // MARK: Library (LMS) — https://apiv8.schoolchimes.net/lms/api-docs/#/Library
+    static let lms_api_library_issued_book_list_staff = "lms/api/library/issued-book-list-staff"
+    static let lms_api_library_issued_book_list_students = "lms/api/library/issued-book-list-students"
+    static let lms_api_library_transaction_history = "lms/api/library/book-reports/transaction-history"
+    static let lms_api_library_fine_amount_report = "lms/api/library/book-reports/fine-amount-report"
+    static let lms_api_library_payment_details = "lms/api/library/library-payment-details"
     static let exam_api_new_exam_get_marks_to_upload_details = "exam/api/new-exam/get-marks-to-upload-details"
     static let exam_api_exam_upload_exam_mark = "exam/api/new-exam/upload-exam-mark"
     static let exam_api_exam_new_common_remarks = "exam/api/exam-new/common-remarks"
@@ -312,7 +318,9 @@ struct Menu_id{
     static let student_report = 35
     /// Principal-only "Discount" report. Change here if the backend assigns a different menu id.
     static let discountReport = 208
-    
+    /// TODO: placeholder. Replace with the real Library menu id once the backend confirms it.
+    static let library = 209
+
 }
 
 struct TargetTypes{

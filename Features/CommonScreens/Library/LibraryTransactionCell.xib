@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="LibraryTransactionCell" rowHeight="220" id="trxCell" customClass="LibraryTransactionCell" customModule="School_Chimes" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="343" height="220"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" multipleTouchEnabled="YES" contentMode="center" tableViewCell="trxCell" id="trxContent">
+                <rect key="frame" x="0.0" y="0.0" width="343" height="220"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="trxCard" userLabel="Card">
+                        <rect key="frame" x="16" y="6" width="311" height="208"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="trxStack">
+                                <rect key="frame" x="14" y="14" width="283" height="180"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="trxTopRow">
+                                        <rect key="frame" x="0.0" y="0.0" width="283" height="48"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="trxTile" userLabel="Book Tile">
+                                                <rect key="frame" x="0.0" y="0.0" width="44" height="48"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="TY" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxTileText">
+                                                        <rect key="frame" x="0.0" y="12" width="44" height="15"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="12"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="trxTileLine" userLabel="Spine Line">
+                                                        <rect key="frame" x="12" y="33" width="20" height="2"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="2" id="trxTileLineH"/>
+                                                            <constraint firstAttribute="width" constant="20" id="trxTileLineW"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="44" id="trxTileW"/>
+                                                    <constraint firstAttribute="height" constant="48" id="trxTileH"/>
+                                                    <constraint firstItem="trxTileText" firstAttribute="leading" secondItem="trxTile" secondAttribute="leading" id="trxTileTextL"/>
+                                                    <constraint firstAttribute="trailing" secondItem="trxTileText" secondAttribute="trailing" id="trxTileTextT"/>
+                                                    <constraint firstItem="trxTileText" firstAttribute="top" secondItem="trxTile" secondAttribute="top" constant="12" id="trxTileTextTop"/>
+                                                    <constraint firstItem="trxTileLine" firstAttribute="centerX" secondItem="trxTile" secondAttribute="centerX" id="trxTileLineX"/>
+                                                    <constraint firstItem="trxTileLine" firstAttribute="top" secondItem="trxTileText" secondAttribute="bottom" constant="6" id="trxTileLineTop"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="8"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="trxTitleStack">
+                                                <rect key="frame" x="56" y="0.0" width="130" height="44"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="tyry" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxBookName">
+                                                        <rect key="frame" x="0.0" y="0.0" width="60" height="21"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="bold" pointSize="16"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="4482-TY-AC-EN2" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxBookNo">
+                                                        <rect key="frame" x="0.0" y="25" width="130" height="19"/>
+                                                        <fontDescription key="fontDescription" name="Menlo-Regular" family="Menlo" pointSize="12"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="751" horizontalCompressionResistancePriority="751" text="Overdue" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxStatus" customClass="LibraryBadgeLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                <rect key="frame" x="198" y="0.0" width="85" height="25"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="trxBorrowerRow">
+                                        <rect key="frame" x="0.0" y="60" width="283" height="20"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" image="person" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="trxPersonIcon">
+                                                <rect key="frame" x="0.0" y="2" width="16" height="16"/>
+                                                <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="trxPersonW"/>
+                                                    <constraint firstAttribute="height" constant="16" id="trxPersonH"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="APSAR M  Student · SS-348 · PrKG – A6" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxBorrower">
+                                                <rect key="frame" x="24" y="0.0" width="259" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="trxStrip" userLabel="Dates Strip">
+                                        <rect key="frame" x="0.0" y="92" width="283" height="62"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="trxStripStack">
+                                                <rect key="frame" x="14" y="12" width="255" height="38"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="trxIssuedCol">
+                                                        <rect key="frame" x="0.0" y="0.0" width="79.5" height="38"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Issued" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxIssuedCap" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                                <rect key="frame" x="0.0" y="0.0" width="79.5" height="16"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="12 Jun 2026" textAlignment="natural" lineBreakMode="tailTruncation" minimumFontSize="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="trxIssuedVal">
+                                                                <rect key="frame" x="0.0" y="19" width="79.5" height="19"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="trxDueCol">
+                                                        <rect key="frame" x="87.5" y="0.0" width="79.5" height="38"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Due" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxDueCap" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                                <rect key="frame" x="0.0" y="0.0" width="79.5" height="16"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="11 Jul 2026" textAlignment="natural" lineBreakMode="tailTruncation" minimumFontSize="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="trxDueVal">
+                                                                <rect key="frame" x="0.0" y="19" width="79.5" height="19"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                                <nil key="textColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="trxReturnCol">
+                                                        <rect key="frame" x="175.5" y="0.0" width="79.5" height="38"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Returned" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxReturnCap" customClass="LocalizationLabel" customModule="School_Chimes" customModuleProvider="target">
+                                                                <rect key="frame" x="0.0" y="0.0" width="79.5" height="16"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="—" textAlignment="natural" lineBreakMode="tailTruncation" minimumFontSize="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="trxReturnVal">
+                                                                <rect key="frame" x="0.0" y="19" width="79.5" height="19"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="trxStripStack" firstAttribute="top" secondItem="trxStrip" secondAttribute="top" constant="12" id="trxStripTop"/>
+                                            <constraint firstItem="trxStripStack" firstAttribute="leading" secondItem="trxStrip" secondAttribute="leading" constant="14" id="trxStripLead"/>
+                                            <constraint firstAttribute="trailing" secondItem="trxStripStack" secondAttribute="trailing" constant="14" id="trxStripTrail"/>
+                                            <constraint firstAttribute="bottom" secondItem="trxStripStack" secondAttribute="bottom" constant="12" id="trxStripBottom"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value" value="10"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="trxFootRow">
+                                        <rect key="frame" x="0.0" y="166" width="283" height="18"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" image="arrow.triangle.2.circlepath" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="trxFootIcon">
+                                                <rect key="frame" x="0.0" y="1" width="16" height="16"/>
+                                                <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="trxFootIconW"/>
+                                                    <constraint firstAttribute="height" constant="16" id="trxFootIconH"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Renewed on 12 Jul 2025" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="trxFootLabel">
+                                                <rect key="frame" x="24" y="0.0" width="259" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="trxStack" firstAttribute="top" secondItem="trxCard" secondAttribute="top" constant="14" id="trxStackTop"/>
+                            <constraint firstItem="trxStack" firstAttribute="leading" secondItem="trxCard" secondAttribute="leading" constant="14" id="trxStackLead"/>
+                            <constraint firstAttribute="trailing" secondItem="trxStack" secondAttribute="trailing" constant="14" id="trxStackTrail"/>
+                            <constraint firstAttribute="bottom" secondItem="trxStack" secondAttribute="bottom" constant="14" id="trxStackBottom"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <real key="value" value="14"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstItem="trxCard" firstAttribute="top" secondItem="trxContent" secondAttribute="top" constant="6" id="trxCardTop"/>
+                    <constraint firstItem="trxCard" firstAttribute="leading" secondItem="trxContent" secondAttribute="leading" constant="16" id="trxCardLead"/>
+                    <constraint firstAttribute="trailing" secondItem="trxCard" secondAttribute="trailing" constant="16" id="trxCardTrail"/>
+                    <constraint firstAttribute="bottom" secondItem="trxCard" secondAttribute="bottom" constant="6" id="trxCardBottom"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="trxSafe"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="bookNameLabel" destination="trxBookName" id="cName"/>
+                <outlet property="bookNoLabel" destination="trxBookNo" id="cNo"/>
+                <outlet property="borrowerLabel" destination="trxBorrower" id="cBorrower"/>
+                <outlet property="cardView" destination="trxCard" id="cCard"/>
+                <outlet property="datesStripView" destination="trxStrip" id="cStrip"/>
+                <outlet property="dueValueLabel" destination="trxDueVal" id="cDue"/>
+                <outlet property="footerIconImageView" destination="trxFootIcon" id="cFootIcon"/>
+                <outlet property="footerLabel" destination="trxFootLabel" id="cFoot"/>
+                <outlet property="footerRow" destination="trxFootRow" id="cFootRow"/>
+                <outlet property="issuedValueLabel" destination="trxIssuedVal" id="cIssued"/>
+                <outlet property="personIconImageView" destination="trxPersonIcon" id="cPerson"/>
+                <outlet property="returnedValueLabel" destination="trxReturnVal" id="cReturn"/>
+                <outlet property="statusBadgeLabel" destination="trxStatus" id="cStatus"/>
+                <outlet property="tileInitialsLabel" destination="trxTileText" id="cTileText"/>
+                <outlet property="tileLineView" destination="trxTileLine" id="cTileLine"/>
+                <outlet property="tileView" destination="trxTile" id="cTile"/>
+            </connections>
+            <point key="canvasLocation" x="138" y="120"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="arrow.triangle.2.circlepath" catalog="system" width="128" height="109"/>
+        <image name="person" catalog="system" width="113" height="128"/>
+        <systemColor name="labelColor">
+            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemGroupedBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

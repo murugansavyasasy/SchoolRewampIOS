@@ -312,8 +312,8 @@ class ComunicationVC: UIViewController, AVAudioRecorderDelegate, UICollectionVie
             user_inputs.schedule_date = [today_date]
             user_inputs.start_time = ""
             user_inputs.end_time = ""
-//            moveToRecipientForVoice()
-            recienpient_validation(isVoice: true)
+            moveToRecipientForInstantVoice()
+//            recienpient_validation(isVoice: true)
             return
         }
         // --- Schedule Validation ---
@@ -349,32 +349,85 @@ class ComunicationVC: UIViewController, AVAudioRecorderDelegate, UICollectionVie
         }
         user_inputs.start_time = fromTimeText
         user_inputs.end_time = toTimeText
-//        moveToRecipientForVoice()
+        // Scheduled call: the consent popup is needed only when "Do not dial beyond" is past 10 PM.
+        if isPast10PM(toDateSample) {
+            moveToRecipientForVoice()
+        } else {
+            proceedWithoutAfter10PMConsent()
+        }
+//        recienpient_validation(isVoice: true)
+    }
+
+//     MARK: AFTER 10 PM VOICE CONSENT
+
+    /// Instant voice: checks the current server time and shows the consent popup only after 10 PM.
+    private func moveToRecipientForInstantVoice() {
+        fetchServerTime { [weak self] serverDate in
+            guard let self else { return }
+            if self.isPast10PM(serverDate) {
+                self.moveToRecipientForVoice()
+            } else {
+                self.proceedWithoutAfter10PMConsent()
+            }
+        }
+    }
+
+    /// Before 10 PM there is nothing to consent to, so `allow_10pm_call` goes as false.
+    private func proceedWithoutAfter10PMConsent() {
+        user_inputs.allow_10pm_call = false
         recienpient_validation(isVoice: true)
     }
-    
-    // MARK: AFTER 10 PM VOICE CONSENT
-    /// A recorded/forwarded voice moves on to the recipient page only once the sender enables the
-    /// consent toggle, accepting that the school management is responsible for an after 10 PM voice.
-//    private func moveToRecipientForVoice() {
-//        alert.showAlertCancelWithToggle(
-//            title: AlertstringFile.Confirm_title,
-//            message: AlertstringFile.are_yousure_youWant_to_send_voiceMessage,
-//            toggleText: AlertstringFile.send_voice_after_10_pm_question,
-//            warningText: AlertstringFile.after_10_pm_voice_responsibility_note,
-//            actionLbl1: AlertstringFile.Proceed,
-//            actionLbl2: AlertstringFile.Cancel,
-//            on: self,
-//            onOk: { [weak self] allow10pmCall in
-//                // Sent as-is in the voice params: true when the sender enabled the toggle.
-//                user_inputs.allow_10pm_call = allow10pmCall
-//                self?.recienpient_validation(isVoice: true)
-//            },
-//            onNo: {
-//                print("❌ User canceled the after 10 PM voice message.")
-//            }
-//        )
-//    }
+
+    /// True when the time of day of `date` is later than 10:00 PM.
+    private func isPast10PM(_ date: Date) -> Bool {
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        let minutes = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+        return minutes > 22 * 60
+    }
+
+    /// Reads the current time from the server's `Date` response header, so a wrong device clock
+    /// can't skip the popup. Falls back to the device time if the server can't be reached.
+    private func fetchServerTime(completion: @escaping (Date) -> Void) {
+        guard let url = URL(string: ServiceUrl.baseurl) else {
+            completion(Date())
+            return
+        }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+        request.httpMethod = "HEAD"
+        URLSession.shared.dataTask(with: request) { _, response, _ in
+            var serverDate = Date()
+            if let header = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Date") {
+                let formatter = DateFormatter()
+                formatter.locale = Locale(identifier: "en_US_POSIX")
+                formatter.timeZone = TimeZone(identifier: "GMT")
+                formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
+                serverDate = formatter.date(from: header) ?? serverDate
+            }
+            DispatchQueue.main.async { completion(serverDate) }
+        }.resume()
+    }
+
+//    / A recorded/forwarded voice moves on to the recipient page only once the sender enables the
+//    / consent toggle, accepting that the school management is responsible for an after 10 PM voice.
+    private func moveToRecipientForVoice() {
+        alert.showAlertCancelWithToggle(
+            title: AlertstringFile.Confirm_title,
+            message: AlertstringFile.are_yousure_youWant_to_send_voiceMessage,
+            toggleText: AlertstringFile.send_voice_after_10_pm_question,
+            warningText: AlertstringFile.after_10_pm_voice_responsibility_note,
+            actionLbl1: AlertstringFile.Proceed,
+            actionLbl2: AlertstringFile.Cancel,
+            on: self,
+            onOk: { [weak self] allow10pmCall in
+                // Sent as-is in the voice params: true when the sender enabled the toggle.
+                user_inputs.allow_10pm_call = allow10pmCall
+                self?.recienpient_validation(isVoice: true)
+            },
+            onNo: {
+                print("❌ User canceled the after 10 PM voice message.")
+            }
+        )
+    }
     
     
     
