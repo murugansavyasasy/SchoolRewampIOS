@@ -256,7 +256,25 @@ struct ServiceUrl{
     static let admin_api_parent_concern_delete = "admin/api/parent-concern/delete"
     static let admin_api_parent_concern_action_taken = "admin/api/parent-concern/action-taken"
     static let discount_count_type_list = "fee/api/fee-report/discount-type-list"
-   
+
+    // Student One View Report (header + sidebar)
+    static let admin_api_student_one_view_report_profile = "admin/api/student-one-view-report/profile"
+    static let admin_api_student_one_view_report_attendance_wellbeing_summary = "admin/api/student-one-view-report/attendance-wellbeing-summary"
+    static let admin_api_student_one_view_report_certificate_exam_summary = "admin/api/student-one-view-report/certificate-exam-summary"
+    static let admin_api_student_one_view_report_fee_summary = "admin/api/student-one-view-report/fee-summary"
+    static let admin_api_student_one_view_report_exam_analytics = "admin/api/student-one-view-report/exam-analytics"
+    static let admin_api_student_one_view_report_leave_requests = "admin/api/student-one-view-report/leave-requests"
+    static let admin_api_student_one_view_report_attendance_percentage = "admin/api/student-one-view-report/attendance-percentage"
+    static let admin_api_student_one_view_report_transport = "admin/api/student-one-view-report/transport"
+    static let admin_api_student_one_view_report_hostel = "admin/api/student-one-view-report/hostel"
+    static let admin_api_student_one_view_report_certificates = "admin/api/student-one-view-report/certificates"
+    static let admin_api_student_one_view_report_accomplishments = "admin/api/student-one-view-report/accomplishments"
+    static let admin_api_student_one_view_report_incidents = "admin/api/student-one-view-report/incidents"
+    static let admin_api_student_one_view_report_fee_details = "admin/api/student-one-view-report/fee-details"
+    static let admin_api_student_one_view_report_receipts = "admin/api/student-one-view-report/receipts"
+    static let admin_api_student_one_view_report_online_payments = "admin/api/student-one-view-report/online-payments"
+    static let admin_api_student_one_view_report_discounts = "admin/api/student-one-view-report/discounts"
+
 
 }
 

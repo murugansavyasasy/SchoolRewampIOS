@@ -803,6 +803,8 @@ struct StudentData: Codable {
     let father_name: String
     let class_teacher: String
     let is_profile_edit: Bool
+    let fee_category_id: String?
+    let is_older_details: String?
 }
 // MARK:  Event Holiday
 
@@ -4011,3 +4013,536 @@ struct  concernData : Codable{
         let id: String?
         let name: String?
     }
+
+// MARK: - Student One View Report (header + sidebar)
+// All 4 APIs answer { status, message, data: [ { … } ] }; every value is a string ("" when empty).
+
+struct OneViewReportResponse<T: Codable>: Codable {
+    let status: Bool?
+    let message: String?
+    let data: [T]?
+}
+
+typealias OneViewReportProfileResponse = OneViewReportResponse<OneViewReportProfileData>
+typealias OneViewReportAttendanceWellbeingResponse = OneViewReportResponse<OneViewReportAttendanceWellbeingData>
+typealias OneViewReportCertificateExamResponse = OneViewReportResponse<OneViewReportCertificateExamData>
+typealias OneViewReportFeeSummaryResponse = OneViewReportResponse<OneViewReportFeeSummaryData>
+
+// MARK: profile
+struct OneViewReportProfileData: Codable {
+    let student_id: String?
+    let academic_year_id: String?
+    let is_older_details: String?
+    let student_name: String?
+    let last_name: String?
+    let photo_path: String?
+    let admission_no: String?
+    let house_or_group: String?
+    let primary_mobile: String?
+    let secondary_mobile: String?
+    let whatsapp_number: String?
+    let email: String?
+    let roll_no: String?
+    let gender: String?
+    let student_type: String?
+    let medium: String?
+    let nationality: String?
+    let religion: String?
+    let caste: String?
+    let sub_caste: String?
+    let community_certificate_number: String?
+    let emis_number: String?
+    let student_adhaar_number: String?
+    let rte_number: String?
+    let sts_number: String?
+    let pen_number: String?
+    let bhavishya_jyothi_number: String?
+    let apl_bpl_card_number: String?
+    let school_dise_number: String?
+    let income_certificate_number: String?
+    let bank_account_number: String?
+    let bank_name: String?
+    let height: String?
+    let weight: String?
+    let mark_identification_a: String?
+    let mark_identification_b: String?
+    let medical_inspection: String?
+    let medical_condition: String?
+    let physically_challeged: String?
+    let vaccination: String?
+    let acheivements: String?
+    let hobbies: String?
+    let remarks: String?
+    let father_name: String?
+    let father_occupation: String?
+    let father_qualification: String?
+    let father_annual_income: String?
+    let father_adhaar_number: String?
+    let mother_name: String?
+    let mother_occupation: String?
+    let mother_qualification: String?
+    let mother_annual_income: String?
+    let mother_adhaar_number: String?
+    let residental_address: String?
+    let residental_city: String?
+    let residental_state: String?
+    let residental_country: String?
+    let residental_pincode: String?
+    let school_and_location: String?
+    let class_previously: String?
+    let year_of_study: String?
+    let percentage_or_grade: String?
+    let leaving_certificate_no: String?
+    let is_bus_student: String?
+    let is_hostel_student: String?
+    let class_name: String?
+    let section_name: String?
+    let dob: String?
+    let doj: String?
+    let admission_date: String?
+    let joining_class_name: String?
+    let blood_group_name: String?
+    let community_name: String?
+    let fee_category_name: String?
+    let house_group_name: String?
+    let additional_details: OneViewReportAdditionalDetails?
+    let sibling_details: [OneViewReportSibling]?
+}
+
+struct OneViewReportAdditionalDetails: Codable {
+    let adhaar_name: String?
+    let gr_number: String?
+    let student_apaar_no: String?
+    let mother_language: String?
+    let second_language: String?
+    let relation_child: String?
+    let father_mobile: String?
+    let father_email_address: String?
+    let father_organisation: String?
+    let father_office_address: String?
+    let father_office_contact_no: String?
+    let father_photo: String?
+    let mother_mobile: String?
+    let mother_email_address: String?
+    let mother_organisation: String?
+    let mother_office_address: String?
+    let mother_office_contact_no: String?
+    let mother_photo: String?
+    let guardian_name: String?
+    let guardian_contact: String?
+    let guardian_email_address: String?
+    let guardian_occupation: String?
+    let guardian_office_address: String?
+    let guardian_photo: String?
+}
+
+struct OneViewReportSibling: Codable {
+    let student_name: String?
+    let last_name: String?
+    let class_name: String?
+    let section_name: String?
+}
+
+// MARK: attendance-wellbeing-summary
+struct OneViewReportAttendanceWellbeingData: Codable {
+    let positive_behaviour_count: String?
+    let accomplishment_count: String?
+    let negative_incident_count: String?
+    let indisciplinary_activity_count: String?
+    let attendance: OneViewReportAttendancePercentage?
+}
+
+struct OneViewReportAttendancePercentage: Codable {
+    let present_percentage: String?
+    let absent_percentage: String?
+}
+
+// MARK: certificate-exam-summary
+struct OneViewReportCertificateExamData: Codable {
+    let certificate_count: String?
+    let certificates: [OneViewReportCertificateCount]?
+    let exam_name: String?
+    let exam_total: String?
+}
+
+struct OneViewReportCertificateCount: Codable {
+    let certificate_type: String?
+    let certificate_name: String?
+    let count: String?
+}
+
+// MARK: fee-summary
+struct OneViewReportFeeSummaryData: Codable {
+    let fee: OneViewReportFeeAmounts?
+    let transport: OneViewReportTransportFee?
+    let hostel: OneViewReportHostelFee?
+}
+
+struct OneViewReportFeeAmounts: Codable {
+    let total_amount: String?
+    let paid_amount: String?
+    let pending_amount: String?
+    let discount_amount: String?
+    let paid_percentage: String?
+    let pending_percentage: String?
+    let discount_percentage: String?
+}
+
+struct OneViewReportTransportFee: Codable {
+    let paid_amount: String?
+    let pending_amount: String?
+    let month_given: String?
+}
+
+struct OneViewReportHostelFee: Codable {
+    let hostel_name: String?
+    let paid_amount: String?
+    let pending_amount: String?
+}
+
+// MARK: exam-analytics
+typealias OneViewReportExamAnalyticsResponse = OneViewReportResponse<OneViewReportExamAnalyticsData>
+
+struct OneViewReportExamAnalyticsData: Codable {
+    let summary: OneViewReportExamSummary?
+    let strongest_subjects: [OneViewReportExamSubjectAverage]?
+    let weakest_subjects: [OneViewReportExamSubjectAverage]?
+    let improving_subjects: [String]?
+    let declining_subjects: [String]?
+    let subjects: [OneViewReportExamSubjectRef]?
+    let exams: [OneViewReportExamResult]?
+    let terms: [OneViewReportExamTermResult]?
+    let subject_analysis: [OneViewReportExamSubjectAnalysis]?
+    let charts: OneViewReportExamCharts?
+}
+
+struct OneViewReportExamSummary: Codable {
+    let exams_taken: String?
+    let terms_taken: String?
+    let average_percentage: String?
+    let term_average_percentage: String?
+    let latest_exam_name: String?
+    let latest_percentage: String?
+    let latest_grade: String?
+    let latest_class_average: String?
+    let best_exam_name: String?
+    let best_percentage: String?
+    let weakest_exam_name: String?
+    let weakest_percentage: String?
+    let trend: String?
+    let trend_delta: String?
+    let consistency: String?
+    let vs_class_average: String?
+    let best_rank: String?
+    let best_rank_exam_name: String?
+    let best_rank_out_of: String?
+    let passed: String?
+    let failed: String?
+}
+
+struct OneViewReportExamSubjectAverage: Codable {
+    let subject_id: String?
+    let subject_name: String?
+    let average: String?
+}
+
+struct OneViewReportExamSubjectRef: Codable {
+    let subject_id: String?
+    let subject_name: String?
+}
+
+struct OneViewReportExamResult: Codable {
+    let exam_id: String?
+    let exam_name: String?
+    let term_id: String?
+    let term_name: String?
+    let total_obtained: String?
+    let total_max: String?
+    let percentage: String?
+    let grade: String?
+    let class_average: String?
+    let class_highest: String?
+    let class_size: String?
+    let rank: String?
+    let rank_out_of: String?
+    let result: String?
+    let subjects: [OneViewReportExamSubjectMark]?
+}
+
+struct OneViewReportExamSubjectMark: Codable {
+    let subject_id: String?
+    let subject_name: String?
+    let obtained: String?
+    let max: String?
+    let percentage: String?
+    let grade: String?
+    let result: String?
+    let special: String?
+    let class_average: String?
+    let class_highest: String?
+}
+
+struct OneViewReportExamTermResult: Codable {
+    let term_id: String?
+    let term_name: String?
+    let total_obtained: String?
+    let total_max: String?
+    let percentage: String?
+    let grade: String?
+    let class_average: String?
+    let class_highest: String?
+    let class_size: String?
+    let rank: String?
+    let rank_out_of: String?
+    let result: String?
+    let subjects: [OneViewReportExamTermSubject]?
+}
+
+struct OneViewReportExamTermSubject: Codable {
+    let subject_id: String?
+    let subject_name: String?
+    let obtained: String?
+    let max: String?
+    let percentage: String?
+    let grade: String?
+    let class_average: String?
+    let class_highest: String?
+    let exams: [OneViewReportExamTermSubjectExam]?
+}
+
+struct OneViewReportExamTermSubjectExam: Codable {
+    let exam_id: String?
+    let exam_name: String?
+    let obtained: String?
+    let max: String?
+    let percentage: String?
+    let grade: String?
+}
+
+struct OneViewReportExamSubjectAnalysis: Codable {
+    let subject_id: String?
+    let subject_name: String?
+    let exam_count: String?
+    let average: String?
+    let best_exam_name: String?
+    let best_percentage: String?
+    let lowest_exam_name: String?
+    let lowest_percentage: String?
+    let latest_exam_name: String?
+    let latest_percentage: String?
+    let latest_grade: String?
+    let trend: String?
+    let trend_delta: String?
+    let vs_class_average: String?
+    let failed_exams: String?
+}
+
+struct OneViewReportExamCharts: Codable {
+    let exam_trend: OneViewReportExamChart?
+    let subject_by_exam: OneViewReportExamChart?
+    let latest_vs_class: OneViewReportExamChart?
+    let term_trend: OneViewReportExamChart?
+}
+
+struct OneViewReportExamChart: Codable {
+    let exam_name: String?
+    let labels: [String]?
+    let series: [OneViewReportExamChartSeries]?
+}
+
+struct OneViewReportExamChartSeries: Codable {
+    let name: String?
+    let data: [String]?
+}
+
+// MARK: leave-requests
+typealias OneViewReportLeaveRequestsResponse = OneViewReportResponse<OneViewReportLeaveRequestsData>
+
+struct OneViewReportLeaveRequestsData: Codable {
+    let count: String?
+    let leave_requests: [OneViewReportLeaveRequest]?
+}
+
+struct OneViewReportLeaveRequest: Codable {
+    let applied_on: String?
+    let from_date: String?
+    let to_date: String?
+    let no_of_days: String?
+    let reason: String?
+    let status: String?
+    /// "1" Approved, "2" Rejected, anything else Waiting.
+    let status_id: String?
+}
+
+// MARK: attendance-percentage
+typealias OneViewReportAttendancePercentageResponse = OneViewReportResponse<OneViewReportAttendancePercentageData>
+
+struct OneViewReportAttendancePercentageData: Codable {
+    let overall: OneViewReportAttendancePercentage?
+    let terms: [OneViewReportAttendanceTermPercentage]?
+}
+
+struct OneViewReportAttendanceTermPercentage: Codable {
+    let name: String?
+    let present_percentage: String?
+    let absent_percentage: String?
+}
+
+// MARK: transport
+typealias OneViewReportTransportResponse = OneViewReportResponse<OneViewReportTransportData>
+
+struct OneViewReportTransportData: Codable {
+    let route_name: String?
+    let stop_name: String?
+    let route_fee_type_name: String?
+    /// "June, July"
+    let month_given: String?
+    let total_fee_amount: String?
+    let total_paid_amount: String?
+    let total_pending_amount: String?
+    let total_discount_amount: String?
+}
+
+// MARK: hostel
+typealias OneViewReportHostelResponse = OneViewReportResponse<OneViewReportHostelData>
+
+struct OneViewReportHostelData: Codable {
+    /// "" when no room is allocated.
+    let hostel_name: String?
+    let floor_name: String?
+    let room_no: String?
+    let bed_no: String?
+    let room_type: String?
+    let mess_type: String?
+    let total_fee_amount: String?
+    let total_paid_amount: String?
+    let total_pending_amount: String?
+    let total_discount_amount: String?
+}
+
+// MARK: certificates
+typealias OneViewReportCertificatesResponse = OneViewReportResponse<OneViewReportCertificatesData>
+
+struct OneViewReportCertificatesData: Codable {
+    let count: String?
+    let certificates: [OneViewReportCertificate]?
+}
+
+struct OneViewReportCertificate: Codable {
+    let certificate_type: String?
+    let certificate_name: String?
+    let created_date: String?
+    let certificate_url: String?
+}
+
+// MARK: accomplishments
+typealias OneViewReportAccomplishmentsResponse = OneViewReportResponse<OneViewReportAccomplishmentsData>
+
+struct OneViewReportAccomplishmentsData: Codable {
+    let count: String?
+    let accomplishments: [OneViewReportAccomplishment]?
+}
+
+struct OneViewReportAccomplishment: Codable {
+    let accomplishment_type: String?
+    /// "Positive Behaviour" / "Accomplishments"
+    let report_type: String?
+    let accomplishment_date: String?
+}
+
+// MARK: incidents
+typealias OneViewReportIncidentsResponse = OneViewReportResponse<OneViewReportIncidentsData>
+
+struct OneViewReportIncidentsData: Codable {
+    let count: String?
+    let incidents: [OneViewReportIncident]?
+}
+
+struct OneViewReportIncident: Codable {
+    let incident_type: String?
+    /// "Negative Incident" / "Indisciplinary Activity"
+    let report_type: String?
+    let incident_date: String?
+}
+
+// MARK: fee-details
+typealias OneViewReportFeeDetailsResponse = OneViewReportResponse<OneViewReportFeeDetailsData>
+
+struct OneViewReportFeeDetailsData: Codable {
+    let total_fee_amount: String?
+    let total_paid_amount: String?
+    let total_pending_amount: String?
+    let total_discount_amount: String?
+    let paid_percentage: String?
+    let fees: [OneViewReportFeeDetailItem]?
+}
+
+struct OneViewReportFeeDetailItem: Codable {
+    let fee_name: String?
+    let fee_group_type_name: String?
+    let amount: String?
+    let student_paid: String?
+    let discount_given: String?
+    let pending_amount: String?
+    /// "1" = fully paid.
+    let pending_status: String?
+    let paid_details: [OneViewReportFeePaidDetail]?
+    /// Fees carried over from last year; only the count is shown, so any shape is accepted.
+    let carry_over_fee: [FeeJSON]?
+}
+
+struct OneViewReportFeePaidDetail: Codable {
+    let paid_date: String?
+    let amount_given: String?
+    let paid_amount: String?
+    let discount_amount: String?
+    let pending_amount: String?
+}
+
+// MARK: receipts
+typealias OneViewReportReceiptsResponse = OneViewReportResponse<OneViewReportReceiptsData>
+
+struct OneViewReportReceiptsData: Codable {
+    let receipts: [OneViewReportReceipt]?
+}
+
+struct OneViewReportReceipt: Codable {
+    let id: String?
+    let invoice_no: String?
+    let invoice_date: String?
+    let paid_amount: String?
+    /// Relative path such as "/r/1.pdf", or "" when no PDF.
+    let invoice_path: String?
+}
+
+// MARK: online-payments
+typealias OneViewReportOnlinePaymentsResponse = OneViewReportResponse<OneViewReportOnlinePaymentsData>
+
+struct OneViewReportOnlinePaymentsData: Codable {
+    let payments: [OneViewReportOnlinePayment]?
+}
+
+struct OneViewReportOnlinePayment: Codable {
+    let receipt_no: String?
+    let receipt_date: String?
+    let receipt_amount: String?
+    let order_id: String?
+    let transaction_id: String?
+    let provider: String?
+}
+
+// MARK: discounts
+typealias OneViewReportDiscountsResponse = OneViewReportResponse<OneViewReportDiscountsData>
+
+struct OneViewReportDiscountsData: Codable {
+    let count: String?
+    let discounts: [OneViewReportDiscount]?
+}
+
+struct OneViewReportDiscount: Codable {
+    let discount_type: String?
+    let fee_name: String?
+    let fee_group_type_name: String?
+    let discount_amount: String?
+    let created_date: String?
+}

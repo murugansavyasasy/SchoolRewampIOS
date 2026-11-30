@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportInfoRowTVC" rowHeight="48" id="oir-001" customClass="OneViewReportInfoRowTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="48"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="oir-001" id="oir-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="48"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Card" id="oir-003">
+    <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Divider" id="oir-004">
+    <color key="backgroundColor" red="0.933333" green="0.945098" blue="0.960784" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <constraints>
+<constraint firstAttribute="height" constant="1" id="oir-c34"/>
+    </constraints>
+</view>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="16" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="oir-005">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Key" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oir-006">
+    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Value" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oir-007">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" horizontalHuggingPriority="249" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="oir-008">
+    <constraints>
+        <constraint firstAttribute="height" constant="24" id="oir-ch"/>
+    </constraints>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="6" minimumInteritemSpacing="6" id="oir-008l" customClass="OneViewReportChipsLayout" customModuleProvider="target">
+        <size key="itemSize" width="80" height="24"/>
+        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+    </collectionViewFlowLayout>
+</collectionView>
+    </subviews>
+    <edgeInsets key="layoutMargins" top="10" left="0.0" bottom="10" right="0.0"/>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="oir-005" firstAttribute="top" secondItem="oir-003" secondAttribute="top" constant="0" id="oir-c20"/>
+<constraint firstItem="oir-005" firstAttribute="leading" secondItem="oir-003" secondAttribute="leading" constant="16" id="oir-c21"/>
+<constraint firstItem="oir-003" firstAttribute="trailing" secondItem="oir-005" secondAttribute="trailing" constant="16" id="oir-c22"/>
+<constraint firstItem="oir-003" firstAttribute="bottom" secondItem="oir-005" secondAttribute="bottom" constant="0" id="oir-rb"/>
+<constraint firstItem="oir-004" firstAttribute="top" secondItem="oir-003" secondAttribute="top" constant="0" id="oir-c30"/>
+<constraint firstItem="oir-004" firstAttribute="leading" secondItem="oir-003" secondAttribute="leading" constant="16" id="oir-c31"/>
+<constraint firstItem="oir-003" firstAttribute="trailing" secondItem="oir-004" secondAttribute="trailing" constant="16" id="oir-c32"/>
+<constraint firstItem="oir-005" firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="oir-c33"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="oir-003" firstAttribute="top" secondItem="oir-002" secondAttribute="top" constant="0" id="oir-c01"/>
+<constraint firstItem="oir-003" firstAttribute="leading" secondItem="oir-002" secondAttribute="leading" constant="16" id="oir-c02"/>
+<constraint firstItem="oir-002" firstAttribute="trailing" secondItem="oir-003" secondAttribute="trailing" constant="16" id="oir-c03"/>
+<constraint firstItem="oir-002" firstAttribute="bottom" secondItem="oir-003" secondAttribute="bottom" constant="0" id="oir-cb"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="cardView" destination="oir-003" id="oir-o00"/>
+                <outlet property="cardBottom" destination="oir-cb" id="oir-o01"/>
+                <outlet property="rowBottom" destination="oir-rb" id="oir-o02"/>
+                <outlet property="dividerView" destination="oir-004" id="oir-o03"/>
+                <outlet property="keyLabel" destination="oir-006" id="oir-o04"/>
+                <outlet property="valueLabel" destination="oir-007" id="oir-o05"/>
+                <outlet property="chipsCollection" destination="oir-008" id="oir-o06"/>
+                <outlet property="chipsHeight" destination="oir-ch" id="oir-o07"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>

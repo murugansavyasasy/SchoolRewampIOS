@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportExamTrendTVC" rowHeight="400" id="oxr-001" customClass="OneViewReportExamTrendTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="400"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="oxr-001" id="oxr-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="400"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Card" id="oxr-003">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-004">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-005">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Score trend" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-006">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Total % in each exam." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-007">
+    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Legend" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-008">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportLineChartView" customModuleProvider="target" userLabel="Chart" id="oxr-010">
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstAttribute="height" constant="200" id="oxr-c10"/>
+    </constraints>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Readout" id="oxr-020">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-021">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="PA-2 · Term 1" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-022">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-023">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r1">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="You" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r1c">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r1v">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r2">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Class avg" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r2c">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r2v">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r3">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Highest" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r3c">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxr-r3v">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" red="0.968627" green="0.972549" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <constraints>
+<constraint firstItem="oxr-021" firstAttribute="top" secondItem="oxr-020" secondAttribute="top" constant="12" id="oxr-p021t"/>
+<constraint firstItem="oxr-021" firstAttribute="leading" secondItem="oxr-020" secondAttribute="leading" constant="12" id="oxr-p021l"/>
+<constraint firstItem="oxr-020" firstAttribute="trailing" secondItem="oxr-021" secondAttribute="trailing" constant="12" id="oxr-p021r"/>
+<constraint firstItem="oxr-020" firstAttribute="bottom" secondItem="oxr-021" secondAttribute="bottom" constant="12" id="oxr-p021b"/>
+    </constraints>
+</view>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="oxr-004" firstAttribute="top" secondItem="oxr-003" secondAttribute="top" constant="16" id="oxr-p004t"/>
+<constraint firstItem="oxr-004" firstAttribute="leading" secondItem="oxr-003" secondAttribute="leading" constant="16" id="oxr-p004l"/>
+<constraint firstItem="oxr-003" firstAttribute="trailing" secondItem="oxr-004" secondAttribute="trailing" constant="16" id="oxr-p004r"/>
+<constraint firstItem="oxr-003" firstAttribute="bottom" secondItem="oxr-004" secondAttribute="bottom" constant="16" id="oxr-p004b"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="oxr-003" firstAttribute="top" secondItem="oxr-002" secondAttribute="top" constant="0" id="oxr-c01"/>
+<constraint firstItem="oxr-003" firstAttribute="leading" secondItem="oxr-002" secondAttribute="leading" constant="16" id="oxr-c02"/>
+<constraint firstItem="oxr-002" firstAttribute="trailing" secondItem="oxr-003" secondAttribute="trailing" constant="16" id="oxr-c03"/>
+<constraint firstItem="oxr-002" firstAttribute="bottom" secondItem="oxr-003" secondAttribute="bottom" constant="16" id="oxr-c04"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="cardView" destination="oxr-003" id="oxr-o00"/>
+                <outlet property="titleLabel" destination="oxr-006" id="oxr-o01"/>
+                <outlet property="subtitleLabel" destination="oxr-007" id="oxr-o02"/>
+                <outlet property="legendLabel" destination="oxr-008" id="oxr-o03"/>
+                <outlet property="chartView" destination="oxr-010" id="oxr-o04"/>
+                <outlet property="readoutView" destination="oxr-020" id="oxr-o05"/>
+                <outlet property="readoutTitle" destination="oxr-022" id="oxr-o06"/>
+                <outlet property="youCaption" destination="oxr-r1c" id="oxr-o07"/>
+                <outlet property="youValue" destination="oxr-r1v" id="oxr-o08"/>
+                <outlet property="averageCaption" destination="oxr-r2c" id="oxr-o09"/>
+                <outlet property="averageValue" destination="oxr-r2v" id="oxr-o10"/>
+                <outlet property="highestCaption" destination="oxr-r3c" id="oxr-o11"/>
+                <outlet property="highestValue" destination="oxr-r3v" id="oxr-o12"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>

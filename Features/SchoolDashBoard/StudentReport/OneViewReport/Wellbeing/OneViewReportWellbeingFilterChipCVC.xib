@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="OneViewReportWellbeingFilterChipCVC" id="owc-001" customClass="OneViewReportWellbeingFilterChipCVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="110" height="44"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="owc-002">
+                <rect key="frame" x="0.0" y="0.0" width="110" height="44"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Pill" id="owc-003">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="owc-004">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="All" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="owc-005">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="owc-006">
+    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="owc-004" firstAttribute="leading" secondItem="owc-003" secondAttribute="leading" constant="16" id="owc-c01"/>
+<constraint firstItem="owc-003" firstAttribute="trailing" secondItem="owc-004" secondAttribute="trailing" constant="16" id="owc-c02"/>
+<constraint firstItem="owc-004" firstAttribute="centerY" secondItem="owc-003" secondAttribute="centerY" constant="0" id="owc-c03"/>
+<constraint firstAttribute="height" constant="44" id="owc-c04"/>
+    </constraints>
+</view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="owc-003" firstAttribute="top" secondItem="owc-002" secondAttribute="top" constant="0" id="owc-c05"/>
+                    <constraint firstItem="owc-002" firstAttribute="bottom" secondItem="owc-003" secondAttribute="bottom" constant="0" id="owc-c06"/>
+                    <constraint firstItem="owc-003" firstAttribute="leading" secondItem="owc-002" secondAttribute="leading" constant="0" id="owc-c07"/>
+                    <constraint firstItem="owc-002" firstAttribute="trailing" secondItem="owc-003" secondAttribute="trailing" constant="0" id="owc-c08"/>
+                </constraints>
+            </view>
+            <size key="customSize" width="110" height="44"/>
+            <connections>
+                <outlet property="pillView" destination="owc-003" id="owc-o01"/>
+                <outlet property="titleLabel" destination="owc-005" id="owc-o02"/>
+                <outlet property="countLabel" destination="owc-006" id="owc-o03"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </collectionViewCell>
+    </objects>
+</document>

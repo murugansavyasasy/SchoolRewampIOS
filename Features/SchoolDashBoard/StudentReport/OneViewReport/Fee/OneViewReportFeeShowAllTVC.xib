@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportFeeShowAllTVC" rowHeight="44" id="ofs-001" customClass="OneViewReportFeeShowAllTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="ofs-001" id="ofs-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Card" id="ofs-003">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Show all payments" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ofs-004">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+    <color key="textColor" red="0.188235" green="0.368627" blue="0.717647" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ofs-004" firstAttribute="top" secondItem="ofs-003" secondAttribute="top" constant="10" id="ofs-c20"/>
+<constraint firstItem="ofs-004" firstAttribute="leading" secondItem="ofs-003" secondAttribute="leading" constant="16" id="ofs-c21"/>
+<constraint firstItem="ofs-003" firstAttribute="trailing" secondItem="ofs-004" secondAttribute="trailing" constant="16" id="ofs-c22"/>
+<constraint firstItem="ofs-003" firstAttribute="bottom" secondItem="ofs-004" secondAttribute="bottom" constant="0" id="ofs-rb"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="ofs-003" firstAttribute="top" secondItem="ofs-002" secondAttribute="top" constant="0" id="ofs-c01"/>
+<constraint firstItem="ofs-003" firstAttribute="leading" secondItem="ofs-002" secondAttribute="leading" constant="16" id="ofs-c02"/>
+<constraint firstItem="ofs-002" firstAttribute="trailing" secondItem="ofs-003" secondAttribute="trailing" constant="16" id="ofs-c03"/>
+<constraint firstItem="ofs-002" firstAttribute="bottom" secondItem="ofs-003" secondAttribute="bottom" constant="0" id="ofs-cb"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="cardView" destination="ofs-003" id="ofs-o00"/>
+                <outlet property="cardBottom" destination="ofs-cb" id="ofs-o01"/>
+                <outlet property="rowBottom" destination="ofs-rb" id="ofs-o02"/>
+                <outlet property="titleLabel" destination="ofs-004" id="ofs-o03"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>

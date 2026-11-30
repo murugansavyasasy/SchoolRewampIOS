@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportExamResultTVC" rowHeight="250" id="oxu-001" customClass="OneViewReportExamResultTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="250"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="oxu-001" id="oxu-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="250"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Card" id="oxu-003">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-004">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-005">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="98%" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-006">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="52"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="A+" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-007" customClass="StudentFeePillLabel" customModuleProvider="target">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Pass" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-008" customClass="StudentFeePillLabel" customModuleProvider="target">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<view contentMode="scaleToFill" horizontalHuggingPriority="1" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Spacer" id="oxu-009">
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+    </subviews>
+</stackView>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="147 / 150 marks" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-010">
+    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Divider" id="oxu-011">
+    <color key="backgroundColor" red="0.933333" green="0.945098" blue="0.960784" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <constraints>
+<constraint firstAttribute="height" constant="1" id="oxu-c10"/>
+    </constraints>
+</view>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-012">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-013">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f1">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Rank" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f1c">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f1v">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f2">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Class size" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f2c">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f2v">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-014">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f3">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Class average" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f3c">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f3v">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f4">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Class highest" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f4c">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxu-f4v">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="oxu-004" firstAttribute="top" secondItem="oxu-003" secondAttribute="top" constant="16" id="oxu-p004t"/>
+<constraint firstItem="oxu-004" firstAttribute="leading" secondItem="oxu-003" secondAttribute="leading" constant="16" id="oxu-p004l"/>
+<constraint firstItem="oxu-003" firstAttribute="trailing" secondItem="oxu-004" secondAttribute="trailing" constant="16" id="oxu-p004r"/>
+<constraint firstItem="oxu-003" firstAttribute="bottom" secondItem="oxu-004" secondAttribute="bottom" constant="16" id="oxu-p004b"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="oxu-003" firstAttribute="top" secondItem="oxu-002" secondAttribute="top" constant="0" id="oxu-c01"/>
+<constraint firstItem="oxu-003" firstAttribute="leading" secondItem="oxu-002" secondAttribute="leading" constant="16" id="oxu-c02"/>
+<constraint firstItem="oxu-002" firstAttribute="trailing" secondItem="oxu-003" secondAttribute="trailing" constant="16" id="oxu-c03"/>
+<constraint firstItem="oxu-002" firstAttribute="bottom" secondItem="oxu-003" secondAttribute="bottom" constant="16" id="oxu-c04"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="cardView" destination="oxu-003" id="oxu-o00"/>
+                <outlet property="percentLabel" destination="oxu-006" id="oxu-o01"/>
+                <outlet property="gradePill" destination="oxu-007" id="oxu-o02"/>
+                <outlet property="outcomePill" destination="oxu-008" id="oxu-o03"/>
+                <outlet property="marksLabel" destination="oxu-010" id="oxu-o04"/>
+                <outlet property="dividerView" destination="oxu-011" id="oxu-o05"/>
+                <outlet property="rankCaption" destination="oxu-f1c" id="oxu-o06"/>
+                <outlet property="rankValue" destination="oxu-f1v" id="oxu-o07"/>
+                <outlet property="classSizeCaption" destination="oxu-f2c" id="oxu-o08"/>
+                <outlet property="classSizeValue" destination="oxu-f2v" id="oxu-o09"/>
+                <outlet property="classAverageCaption" destination="oxu-f3c" id="oxu-o10"/>
+                <outlet property="classAverageValue" destination="oxu-f3v" id="oxu-o11"/>
+                <outlet property="classHighestCaption" destination="oxu-f4c" id="oxu-o12"/>
+                <outlet property="classHighestValue" destination="oxu-f4v" id="oxu-o13"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>

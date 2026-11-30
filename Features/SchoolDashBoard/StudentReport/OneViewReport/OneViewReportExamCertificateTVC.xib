@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportExamCertificateTVC" rowHeight="160" id="ove-00-001" customClass="OneViewReportExamCertificateTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="160"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="ove-00-001" id="ove-00-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="160"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="ove-00-003">
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Exam Card" id="ove-x0-001">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ove-x0-002">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ove-x0-003">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Latest exam" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ove-x0-004">
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <color key="textColor" red="0.200000" green="0.254902" blue="0.333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="ove-x0-005">
+                                                        <color key="tintColor" red="0.392157" green="0.454902" blue="0.545098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="10" id="ove-x0-c01"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="-" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="ove-x0-006">
+                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="32"/>
+                                                <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="249" text="marks scored" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ove-x0-007">
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" red="0.278431" green="0.333333" blue="0.411765" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="ove-x0-002" firstAttribute="top" secondItem="ove-x0-001" secondAttribute="top" constant="16" id="ove-x0-c02"/>
+                                    <constraint firstItem="ove-x0-002" firstAttribute="leading" secondItem="ove-x0-001" secondAttribute="leading" constant="16" id="ove-x0-c03"/>
+                                    <constraint firstAttribute="trailing" secondItem="ove-x0-002" secondAttribute="trailing" constant="16" id="ove-x0-c04"/>
+                                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ove-x0-002" secondAttribute="bottom" constant="16" id="ove-x0-c05"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Certificate Card" id="ove-y0-001">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ove-y0-002">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="ove-y0-003">
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Certificates" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ove-y0-004">
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <color key="textColor" red="0.200000" green="0.254902" blue="0.333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="ove-y0-005">
+                                                        <color key="tintColor" red="0.392157" green="0.454902" blue="0.545098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="10" id="ove-y0-c01"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="ove-y0-006">
+                                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="32"/>
+                                                <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="249" text="issued" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ove-y0-007">
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" red="0.278431" green="0.333333" blue="0.411765" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="ove-y0-002" firstAttribute="top" secondItem="ove-y0-001" secondAttribute="top" constant="16" id="ove-y0-c02"/>
+                                    <constraint firstItem="ove-y0-002" firstAttribute="leading" secondItem="ove-y0-001" secondAttribute="leading" constant="16" id="ove-y0-c03"/>
+                                    <constraint firstAttribute="trailing" secondItem="ove-y0-002" secondAttribute="trailing" constant="16" id="ove-y0-c04"/>
+                                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ove-y0-002" secondAttribute="bottom" constant="16" id="ove-y0-c05"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                    </stackView>
+                </subviews>
+                <color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                <constraints>
+                    <constraint firstItem="ove-00-003" firstAttribute="top" secondItem="ove-00-002" secondAttribute="top" constant="8" id="ove-00-c01"/>
+                    <constraint firstItem="ove-00-003" firstAttribute="leading" secondItem="ove-00-002" secondAttribute="leading" constant="16" id="ove-00-c02"/>
+                    <constraint firstAttribute="trailing" secondItem="ove-00-003" secondAttribute="trailing" constant="16" id="ove-00-c03"/>
+                    <constraint firstAttribute="bottom" secondItem="ove-00-003" secondAttribute="bottom" constant="8" id="ove-00-c04"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="examCard" destination="ove-x0-001" id="ove-00-o01"/>
+                <outlet property="examTitleLabel" destination="ove-x0-004" id="ove-00-o02"/>
+                <outlet property="examValueLabel" destination="ove-x0-006" id="ove-00-o03"/>
+                <outlet property="examCaptionLabel" destination="ove-x0-007" id="ove-00-o04"/>
+                <outlet property="certificateCard" destination="ove-y0-001" id="ove-00-o05"/>
+                <outlet property="certificateTitleLabel" destination="ove-y0-004" id="ove-00-o06"/>
+                <outlet property="certificateValueLabel" destination="ove-y0-006" id="ove-00-o07"/>
+                <outlet property="certificateCaptionLabel" destination="ove-y0-007" id="ove-00-o08"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="chevron.right" catalog="system" width="97" height="128"/>
+    </resources>
+</document>

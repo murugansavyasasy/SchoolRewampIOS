@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportWellbeingTVC" rowHeight="300" id="ovw-00-001" customClass="OneViewReportWellbeingTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="300"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="ovw-00-001" id="ovw-00-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="300"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Card" id="ovw-00-003">
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-00-004">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Title Row" id="ovw-00-005">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Well-being" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-00-006" >
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-00-007">
+                                                <state key="normal" title="Details"/>
+                                                <connections>
+                                                    <action selector="detailsAct:" destination="ovw-00-001" eventType="touchUpInside" id="ovw-00-a01"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportBarView" customModuleProvider="target" id="ovw-00-008">
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="8" id="ovw-00-c01"/>
+                                        </constraints>
+                                        <color key="backgroundColor" red="0.886275" green="0.909804" blue="0.941176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Legend" id="ovw-00-009">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 positive" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-00-010" >
+    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+    <color key="textColor" red="0.200000" green="0.254902" blue="0.333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 negative" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-00-011" >
+    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+    <color key="textColor" red="0.200000" green="0.254902" blue="0.333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Tiles" id="ovw-00-012">
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-00-013">
+    <subviews>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Positive Behaviour Tile" id="ovw-a1-001">
+    <subviews>
+        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a1-002">
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Positive behaviour" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a1-003" >
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <color key="textColor" red="0.200000" green="0.254902" blue="0.333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a1-004" >
+    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="24"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+            </subviews>
+        </stackView>
+    </subviews>
+    <color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <constraints>
+        <constraint firstItem="ovw-a1-002" firstAttribute="top" secondItem="ovw-a1-001" secondAttribute="top" constant="14" id="ovw-a1-c01"/>
+        <constraint firstItem="ovw-a1-002" firstAttribute="leading" secondItem="ovw-a1-001" secondAttribute="leading" constant="14" id="ovw-a1-c02"/>
+        <constraint firstAttribute="trailing" secondItem="ovw-a1-002" secondAttribute="trailing" constant="14" id="ovw-a1-c03"/>
+        <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ovw-a1-002" secondAttribute="bottom" constant="14" id="ovw-a1-c04"/>
+    </constraints>
+</view>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Accomplishment Tile" id="ovw-a2-001">
+    <subviews>
+        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a2-002">
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Accomplishments" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a2-003" >
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <color key="textColor" red="0.200000" green="0.254902" blue="0.333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a2-004" >
+    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="24"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+            </subviews>
+        </stackView>
+    </subviews>
+    <color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <constraints>
+        <constraint firstItem="ovw-a2-002" firstAttribute="top" secondItem="ovw-a2-001" secondAttribute="top" constant="14" id="ovw-a2-c01"/>
+        <constraint firstItem="ovw-a2-002" firstAttribute="leading" secondItem="ovw-a2-001" secondAttribute="leading" constant="14" id="ovw-a2-c02"/>
+        <constraint firstAttribute="trailing" secondItem="ovw-a2-002" secondAttribute="trailing" constant="14" id="ovw-a2-c03"/>
+        <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ovw-a2-002" secondAttribute="bottom" constant="14" id="ovw-a2-c04"/>
+    </constraints>
+</view>
+    </subviews>
+</stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-00-014">
+    <subviews>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Negative Incident Tile" id="ovw-a3-001">
+    <subviews>
+        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a3-002">
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Negative incidents" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a3-003" >
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <color key="textColor" red="0.200000" green="0.254902" blue="0.333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a3-004" >
+    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="24"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+            </subviews>
+        </stackView>
+    </subviews>
+    <color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <constraints>
+        <constraint firstItem="ovw-a3-002" firstAttribute="top" secondItem="ovw-a3-001" secondAttribute="top" constant="14" id="ovw-a3-c01"/>
+        <constraint firstItem="ovw-a3-002" firstAttribute="leading" secondItem="ovw-a3-001" secondAttribute="leading" constant="14" id="ovw-a3-c02"/>
+        <constraint firstAttribute="trailing" secondItem="ovw-a3-002" secondAttribute="trailing" constant="14" id="ovw-a3-c03"/>
+        <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ovw-a3-002" secondAttribute="bottom" constant="14" id="ovw-a3-c04"/>
+    </constraints>
+</view>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Indisciplinary Tile" id="ovw-a4-001">
+    <subviews>
+        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a4-002">
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Indisciplinary" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a4-003" >
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <color key="textColor" red="0.200000" green="0.254902" blue="0.333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovw-a4-004" >
+    <fontDescription key="fontDescription" type="system" weight="bold" pointSize="24"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+            </subviews>
+        </stackView>
+    </subviews>
+    <color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <constraints>
+        <constraint firstItem="ovw-a4-002" firstAttribute="top" secondItem="ovw-a4-001" secondAttribute="top" constant="14" id="ovw-a4-c01"/>
+        <constraint firstItem="ovw-a4-002" firstAttribute="leading" secondItem="ovw-a4-001" secondAttribute="leading" constant="14" id="ovw-a4-c02"/>
+        <constraint firstAttribute="trailing" secondItem="ovw-a4-002" secondAttribute="trailing" constant="14" id="ovw-a4-c03"/>
+        <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ovw-a4-002" secondAttribute="bottom" constant="14" id="ovw-a4-c04"/>
+    </constraints>
+</view>
+    </subviews>
+</stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="ovw-00-004" firstAttribute="top" secondItem="ovw-00-003" secondAttribute="top" constant="16" id="ovw-00-c02"/>
+                            <constraint firstItem="ovw-00-004" firstAttribute="leading" secondItem="ovw-00-003" secondAttribute="leading" constant="18" id="ovw-00-c03"/>
+                            <constraint firstAttribute="trailing" secondItem="ovw-00-004" secondAttribute="trailing" constant="18" id="ovw-00-c04"/>
+                            <constraint firstAttribute="bottom" secondItem="ovw-00-004" secondAttribute="bottom" constant="18" id="ovw-00-c05"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                <constraints>
+                    <constraint firstItem="ovw-00-003" firstAttribute="top" secondItem="ovw-00-002" secondAttribute="top" constant="8" id="ovw-00-c06"/>
+                    <constraint firstItem="ovw-00-003" firstAttribute="leading" secondItem="ovw-00-002" secondAttribute="leading" constant="16" id="ovw-00-c07"/>
+                    <constraint firstAttribute="trailing" secondItem="ovw-00-003" secondAttribute="trailing" constant="16" id="ovw-00-c08"/>
+                    <constraint firstAttribute="bottom" secondItem="ovw-00-003" secondAttribute="bottom" constant="8" id="ovw-00-c09"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="cardView" destination="ovw-00-003" id="ovw-00-o01"/>
+                <outlet property="titleLabel" destination="ovw-00-006" id="ovw-00-o02"/>
+                <outlet property="detailsButton" destination="ovw-00-007" id="ovw-00-o03"/>
+                <outlet property="barView" destination="ovw-00-008" id="ovw-00-o04"/>
+                <outlet property="positiveLabel" destination="ovw-00-010" id="ovw-00-o05"/>
+                <outlet property="negativeLabel" destination="ovw-00-011" id="ovw-00-o06"/>
+                <outlet property="positiveBehaviourTile" destination="ovw-a1-001" id="ovw-00-o07"/>
+                <outlet property="positiveBehaviourTitleLabel" destination="ovw-a1-003" id="ovw-00-o08"/>
+                <outlet property="positiveBehaviourValueLabel" destination="ovw-a1-004" id="ovw-00-o09"/>
+                <outlet property="accomplishmentTile" destination="ovw-a2-001" id="ovw-00-o10"/>
+                <outlet property="accomplishmentTitleLabel" destination="ovw-a2-003" id="ovw-00-o11"/>
+                <outlet property="accomplishmentValueLabel" destination="ovw-a2-004" id="ovw-00-o12"/>
+                <outlet property="negativeIncidentTile" destination="ovw-a3-001" id="ovw-00-o13"/>
+                <outlet property="negativeIncidentTitleLabel" destination="ovw-a3-003" id="ovw-00-o14"/>
+                <outlet property="negativeIncidentValueLabel" destination="ovw-a3-004" id="ovw-00-o15"/>
+                <outlet property="indisciplinaryTile" destination="ovw-a4-001" id="ovw-00-o16"/>
+                <outlet property="indisciplinaryTitleLabel" destination="ovw-a4-003" id="ovw-00-o17"/>
+                <outlet property="indisciplinaryValueLabel" destination="ovw-a4-004" id="ovw-00-o18"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>

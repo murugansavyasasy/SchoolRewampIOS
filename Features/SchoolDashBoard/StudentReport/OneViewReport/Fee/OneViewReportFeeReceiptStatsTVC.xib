@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportFeeReceiptStatsTVC" rowHeight="100" id="ofs-001" customClass="OneViewReportFeeReceiptStatsTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="100"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="ofs-001" id="ofs-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="100"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ofs-004">
+    <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Receipts Tile" id="ofs-at">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ofs-as">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Receipts" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ofs-aa">
+    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="0" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ofs-av" minimumScaleFactor="0.5">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="24"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ofs-as" firstAttribute="top" secondItem="ofs-at" secondAttribute="top" constant="14" id="ofs-ac1"/>
+<constraint firstItem="ofs-as" firstAttribute="leading" secondItem="ofs-at" secondAttribute="leading" constant="16" id="ofs-ac2"/>
+<constraint firstItem="ofs-at" firstAttribute="trailing" secondItem="ofs-as" secondAttribute="trailing" constant="16" id="ofs-ac3"/>
+<constraint firstItem="ofs-at" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ofs-as" secondAttribute="bottom" constant="14" id="ofs-ac4"/>
+    </constraints>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Received Tile" id="ofs-bt">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ofs-bs">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Received" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ofs-ba">
+    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="0" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ofs-bv" minimumScaleFactor="0.5">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="24"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ofs-bs" firstAttribute="top" secondItem="ofs-bt" secondAttribute="top" constant="14" id="ofs-bc1"/>
+<constraint firstItem="ofs-bs" firstAttribute="leading" secondItem="ofs-bt" secondAttribute="leading" constant="16" id="ofs-bc2"/>
+<constraint firstItem="ofs-bt" firstAttribute="trailing" secondItem="ofs-bs" secondAttribute="trailing" constant="16" id="ofs-bc3"/>
+<constraint firstItem="ofs-bt" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ofs-bs" secondAttribute="bottom" constant="14" id="ofs-bc4"/>
+    </constraints>
+</view>
+    </subviews>
+</stackView>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="ofs-004" firstAttribute="top" secondItem="ofs-002" secondAttribute="top" constant="0" id="ofs-c01"/>
+<constraint firstItem="ofs-004" firstAttribute="leading" secondItem="ofs-002" secondAttribute="leading" constant="16" id="ofs-c02"/>
+<constraint firstItem="ofs-002" firstAttribute="trailing" secondItem="ofs-004" secondAttribute="trailing" constant="16" id="ofs-c03"/>
+<constraint firstItem="ofs-002" firstAttribute="bottom" secondItem="ofs-004" secondAttribute="bottom" constant="16" id="ofs-c04"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="countTile" destination="ofs-at" id="ofs-o00"/>
+                <outlet property="countCaption" destination="ofs-aa" id="ofs-o01"/>
+                <outlet property="countValue" destination="ofs-av" id="ofs-o02"/>
+                <outlet property="totalTile" destination="ofs-bt" id="ofs-o03"/>
+                <outlet property="totalCaption" destination="ofs-ba" id="ofs-o04"/>
+                <outlet property="totalValue" destination="ofs-bv" id="ofs-o05"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>

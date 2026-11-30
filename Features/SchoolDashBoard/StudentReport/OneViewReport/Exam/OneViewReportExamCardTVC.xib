@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportExamCardTVC" rowHeight="150" id="oxc-001" customClass="OneViewReportExamCardTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="150"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="oxc-001" id="oxc-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="150"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Card" id="oxc-003">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-004">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-005">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-006">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="PA-2" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-007">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Term 1" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-008">
+    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="751" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-009">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="98%" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-010">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="22"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-012">
+    <constraints>
+        <constraint firstAttribute="width" constant="12" id="oxc-c10"/>
+        <constraint firstAttribute="height" constant="16" id="oxc-c11"/>
+    </constraints>
+</imageView>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Pills" id="oxc-013">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-014">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="A+" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-015" customClass="StudentFeePillLabel" customModuleProvider="target">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Rank" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-016" customClass="StudentFeePillLabel" customModuleProvider="target">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Pass" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-017" customClass="StudentFeePillLabel" customModuleProvider="target">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="oxc-014" firstAttribute="top" secondItem="oxc-013" secondAttribute="top" constant="0" id="oxc-c12"/>
+<constraint firstItem="oxc-014" firstAttribute="leading" secondItem="oxc-013" secondAttribute="leading" constant="0" id="oxc-c13"/>
+<constraint firstItem="oxc-013" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="oxc-014" secondAttribute="trailing" constant="0" id="oxc-c14"/>
+<constraint firstItem="oxc-013" firstAttribute="bottom" secondItem="oxc-014" secondAttribute="bottom" constant="0" id="oxc-c15"/>
+    </constraints>
+</view>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="marks · class avg · highest" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oxc-018">
+    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="oxc-004" firstAttribute="top" secondItem="oxc-003" secondAttribute="top" constant="16" id="oxc-p004t"/>
+<constraint firstItem="oxc-004" firstAttribute="leading" secondItem="oxc-003" secondAttribute="leading" constant="16" id="oxc-p004l"/>
+<constraint firstItem="oxc-003" firstAttribute="trailing" secondItem="oxc-004" secondAttribute="trailing" constant="16" id="oxc-p004r"/>
+<constraint firstItem="oxc-003" firstAttribute="bottom" secondItem="oxc-004" secondAttribute="bottom" constant="16" id="oxc-p004b"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="oxc-003" firstAttribute="top" secondItem="oxc-002" secondAttribute="top" constant="0" id="oxc-c01"/>
+<constraint firstItem="oxc-003" firstAttribute="leading" secondItem="oxc-002" secondAttribute="leading" constant="16" id="oxc-c02"/>
+<constraint firstItem="oxc-002" firstAttribute="trailing" secondItem="oxc-003" secondAttribute="trailing" constant="16" id="oxc-c03"/>
+<constraint firstItem="oxc-002" firstAttribute="bottom" secondItem="oxc-003" secondAttribute="bottom" constant="16" id="oxc-c04"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="cardView" destination="oxc-003" id="oxc-o00"/>
+                <outlet property="nameLabel" destination="oxc-007" id="oxc-o01"/>
+                <outlet property="subtitleLabel" destination="oxc-008" id="oxc-o02"/>
+                <outlet property="percentLabel" destination="oxc-010" id="oxc-o03"/>
+                <outlet property="chevronView" destination="oxc-012" id="oxc-o04"/>
+                <outlet property="gradePill" destination="oxc-015" id="oxc-o05"/>
+                <outlet property="rankPill" destination="oxc-016" id="oxc-o06"/>
+                <outlet property="outcomePill" destination="oxc-017" id="oxc-o07"/>
+                <outlet property="lineLabel" destination="oxc-018" id="oxc-o08"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="chevron.right" catalog="system" width="97" height="128"/>
+    </resources>
+</document>

@@ -9,24 +9,33 @@ import UIKit
 
 class ReportStudentListVC: UIViewController,UITableViewDelegate,UITableViewDataSource, ProfileUpdateDelegate {
     func updateProfile(index: Int) {
-        uploadStudentId = filterStudent?[index].id ?? ""
-        let alert = UIAlertController(title: "Select", message: "Choose an option", preferredStyle: .actionSheet)
-        alert.addAction(UIAlertAction(title: "Camera", style: .default) { [weak self] _ in
-            self?.openCameraForProfile()
-        })
-        alert.addAction(UIAlertAction(title: "Gallery", style: .default) { [weak self] _ in
-            self?.openGalleryForProfile()
-        })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+//        uploadStudentId = filterStudent?[index].id ?? ""
+//        let alert = UIAlertController(title: "Select", message: "Choose an option", preferredStyle: .actionSheet)
+//        alert.addAction(UIAlertAction(title: "Camera", style: .default) { [weak self] _ in
+//            self?.openCameraForProfile()
+//        })
+//        alert.addAction(UIAlertAction(title: "Gallery", style: .default) { [weak self] _ in
+//            self?.openGalleryForProfile()
+//        })
+//        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+//        
+//        // iPad support
+//        if let popover = alert.popoverPresentationController {
+//            popover.sourceView = view
+//            popover.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 0, height: 0)
+//            popover.permittedArrowDirections = []
+//        }
+//        
+//        present(alert, animated: true)
         
-        // iPad support
-        if let popover = alert.popoverPresentationController {
-            popover.sourceView = view
-            popover.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 0, height: 0)
-            popover.permittedArrowDirections = []
-        }
-        
-        present(alert, animated: true)
+        guard let student = filterStudent?[index] else { return }
+               let vc = StudentFeeDetailsVC(nibName: nil, bundle: nil)
+               vc.studentId = student.id
+               vc.studentName = student.name
+               vc.accidmaicYrId = String(academicId)
+               vc.classSection = student.class_name + " - " + student.section_name
+               vc.modalPresentationStyle = .fullScreen
+               present(vc, animated: true)
     }
     
         func openGalleryForProfile() {
@@ -676,6 +685,25 @@ class ReportStudentListVC: UIViewController,UITableViewDelegate,UITableViewDataS
 //        vc.modalPresentationStyle = .fullScreen
 //        present(vc, animated: true)
 //    }
+    
+    func tableView(
+        _ tableView: UITableView,
+        didSelectRowAt indexPath: IndexPath
+    ) {
+        
+        guard let student = filterStudent?[indexPath.row] else { return }
+        let vc = OneViewReportVC()
+        vc.studentId = student.id
+        vc.academicYearId = String(academicId)
+        vc.isOlderDetails = student.is_older_details ?? ""
+        vc.feeCategoryId = student.fee_category_id ?? ""
+        // Shown in the header until the profile loads.
+        vc.studentName = student.name
+        vc.classSection = [student.class_name, student.section_name].filter { !$0.isEmpty }.joined(separator: " – ")
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true)
+    }
+    
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return UITableView.automaticDimension
     }

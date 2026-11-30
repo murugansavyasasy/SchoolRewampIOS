@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportWellbeingSummaryTVC" rowHeight="260" id="ows-001" customClass="OneViewReportWellbeingSummaryTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="260"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="ows-001" id="ows-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="260"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Card" id="ows-003">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ows-004">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="All records" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-005">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportBarView" customModuleProvider="target" userLabel="Split" id="ows-006">
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstAttribute="height" constant="8" id="ows-c10"/>
+    </constraints>
+</view>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="ows-007">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="0 positive" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-008">
+    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="0 negative" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-009">
+    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ows-010">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ows-011">
+    <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Positive behaviour Tile" id="ows-at">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ows-as">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Positive behaviour" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-aa">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="0" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-av">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="22"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ows-as" firstAttribute="top" secondItem="ows-at" secondAttribute="top" constant="12" id="ows-ac1"/>
+<constraint firstItem="ows-as" firstAttribute="leading" secondItem="ows-at" secondAttribute="leading" constant="12" id="ows-ac2"/>
+<constraint firstItem="ows-at" firstAttribute="trailing" secondItem="ows-as" secondAttribute="trailing" constant="12" id="ows-ac3"/>
+<constraint firstItem="ows-at" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ows-as" secondAttribute="bottom" constant="12" id="ows-ac4"/>
+    </constraints>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Accomplishments Tile" id="ows-bt">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ows-bs">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Accomplishments" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-ba">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="0" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-bv">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="22"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ows-bs" firstAttribute="top" secondItem="ows-bt" secondAttribute="top" constant="12" id="ows-bc1"/>
+<constraint firstItem="ows-bs" firstAttribute="leading" secondItem="ows-bt" secondAttribute="leading" constant="12" id="ows-bc2"/>
+<constraint firstItem="ows-bt" firstAttribute="trailing" secondItem="ows-bs" secondAttribute="trailing" constant="12" id="ows-bc3"/>
+<constraint firstItem="ows-bt" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ows-bs" secondAttribute="bottom" constant="12" id="ows-bc4"/>
+    </constraints>
+</view>
+    </subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ows-012">
+    <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Negative incidents Tile" id="ows-ct">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ows-cs">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Negative incidents" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-ca">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="0" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-cv">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="22"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ows-cs" firstAttribute="top" secondItem="ows-ct" secondAttribute="top" constant="12" id="ows-cc1"/>
+<constraint firstItem="ows-cs" firstAttribute="leading" secondItem="ows-ct" secondAttribute="leading" constant="12" id="ows-cc2"/>
+<constraint firstItem="ows-ct" firstAttribute="trailing" secondItem="ows-cs" secondAttribute="trailing" constant="12" id="ows-cc3"/>
+<constraint firstItem="ows-ct" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ows-cs" secondAttribute="bottom" constant="12" id="ows-cc4"/>
+    </constraints>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Indisciplinary Tile" id="ows-dt">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ows-ds">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Indisciplinary" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-da">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+    <color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="0" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ows-dv">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="22"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ows-ds" firstAttribute="top" secondItem="ows-dt" secondAttribute="top" constant="12" id="ows-dc1"/>
+<constraint firstItem="ows-ds" firstAttribute="leading" secondItem="ows-dt" secondAttribute="leading" constant="12" id="ows-dc2"/>
+<constraint firstItem="ows-dt" firstAttribute="trailing" secondItem="ows-ds" secondAttribute="trailing" constant="12" id="ows-dc3"/>
+<constraint firstItem="ows-dt" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ows-ds" secondAttribute="bottom" constant="12" id="ows-dc4"/>
+    </constraints>
+</view>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ows-004" firstAttribute="top" secondItem="ows-003" secondAttribute="top" constant="16" id="ows-p004t"/>
+<constraint firstItem="ows-004" firstAttribute="leading" secondItem="ows-003" secondAttribute="leading" constant="16" id="ows-p004l"/>
+<constraint firstItem="ows-003" firstAttribute="trailing" secondItem="ows-004" secondAttribute="trailing" constant="16" id="ows-p004r"/>
+<constraint firstItem="ows-003" firstAttribute="bottom" secondItem="ows-004" secondAttribute="bottom" constant="16" id="ows-p004b"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="ows-003" firstAttribute="top" secondItem="ows-002" secondAttribute="top" constant="0" id="ows-c01"/>
+<constraint firstItem="ows-003" firstAttribute="leading" secondItem="ows-002" secondAttribute="leading" constant="16" id="ows-c02"/>
+<constraint firstItem="ows-002" firstAttribute="trailing" secondItem="ows-003" secondAttribute="trailing" constant="16" id="ows-c03"/>
+<constraint firstItem="ows-002" firstAttribute="bottom" secondItem="ows-003" secondAttribute="bottom" constant="16" id="ows-c04"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="cardView" destination="ows-003" id="ows-o00"/>
+                <outlet property="titleLabel" destination="ows-005" id="ows-o01"/>
+                <outlet property="barView" destination="ows-006" id="ows-o02"/>
+                <outlet property="positiveLabel" destination="ows-008" id="ows-o03"/>
+                <outlet property="negativeLabel" destination="ows-009" id="ows-o04"/>
+                <outlet property="behaviourTile" destination="ows-at" id="ows-o05"/>
+                <outlet property="behaviourTitle" destination="ows-aa" id="ows-o06"/>
+                <outlet property="behaviourValue" destination="ows-av" id="ows-o07"/>
+                <outlet property="accomplishmentTile" destination="ows-bt" id="ows-o08"/>
+                <outlet property="accomplishmentTitle" destination="ows-ba" id="ows-o09"/>
+                <outlet property="accomplishmentValue" destination="ows-bv" id="ows-o10"/>
+                <outlet property="incidentTile" destination="ows-ct" id="ows-o11"/>
+                <outlet property="incidentTitle" destination="ows-ca" id="ows-o12"/>
+                <outlet property="incidentValue" destination="ows-cv" id="ows-o13"/>
+                <outlet property="indisciplinaryTile" destination="ows-dt" id="ows-o14"/>
+                <outlet property="indisciplinaryTitle" destination="ows-da" id="ows-o15"/>
+                <outlet property="indisciplinaryValue" destination="ows-dv" id="ows-o16"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>
