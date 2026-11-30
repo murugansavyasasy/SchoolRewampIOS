@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportProfileFieldTVC" rowHeight="48" id="opf-001" customClass="OneViewReportProfileFieldTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="48"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="opf-001" id="opf-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="48"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Card" id="opf-003">
+    <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Separator" id="opf-004">
+    <constraints>
+        <constraint firstAttribute="height" constant="1" id="opf-c20"/>
+    </constraints>
+    <color key="backgroundColor" red="0.933333" green="0.945098" blue="0.960784" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+</view>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="opf-005">
+    <subviews>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Label" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="opf-006">
+    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Value" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="opf-007">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="752" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="opf-008">
+            <constraints>
+                <constraint firstAttribute="width" constant="40" id="opf-c21"/>
+                <constraint firstAttribute="height" constant="40" id="opf-c22"/>
+            </constraints>
+            <state key="normal" image="phone" catalog="system"/>
+            <connections>
+                <action selector="callAct:" destination="opf-001" eventType="touchUpInside" id="opf-a01"/>
+            </connections>
+        </button>
+    </subviews>
+    <constraints>
+        <constraint firstItem="opf-006" firstAttribute="width" relation="lessThanOrEqual" secondItem="opf-005" secondAttribute="width" multiplier="0.46" id="opf-c23"/>
+    </constraints>
+    <edgeInsets key="layoutMargins" top="8" left="0.0" bottom="8" right="0.0"/>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="opf-004" firstAttribute="top" secondItem="opf-003" secondAttribute="top" constant="0" id="opf-c10"/>
+<constraint firstItem="opf-004" firstAttribute="leading" secondItem="opf-003" secondAttribute="leading" constant="16" id="opf-c11"/>
+<constraint firstItem="opf-003" firstAttribute="trailing" secondItem="opf-004" secondAttribute="trailing" constant="16" id="opf-c12"/>
+<constraint firstItem="opf-005" firstAttribute="top" secondItem="opf-003" secondAttribute="top" constant="0" id="opf-c13"/>
+<constraint firstItem="opf-005" firstAttribute="leading" secondItem="opf-003" secondAttribute="leading" constant="16" id="opf-c14"/>
+<constraint firstItem="opf-003" firstAttribute="trailing" secondItem="opf-005" secondAttribute="trailing" constant="16" id="opf-c15"/>
+<constraint firstItem="opf-003" firstAttribute="bottom" secondItem="opf-005" secondAttribute="bottom" constant="0" id="opf-rb"/>
+<constraint firstItem="opf-005" firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="opf-c16"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="opf-003" firstAttribute="top" secondItem="opf-002" secondAttribute="top" constant="0" id="opf-c01"/>
+<constraint firstItem="opf-003" firstAttribute="leading" secondItem="opf-002" secondAttribute="leading" constant="16" id="opf-c02"/>
+<constraint firstItem="opf-002" firstAttribute="trailing" secondItem="opf-003" secondAttribute="trailing" constant="16" id="opf-c03"/>
+<constraint firstItem="opf-002" firstAttribute="bottom" secondItem="opf-003" secondAttribute="bottom" constant="0" id="opf-c-cb"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="cardView" destination="opf-003" id="opf-o00"/>
+                <outlet property="separatorView" destination="opf-004" id="opf-o01"/>
+                <outlet property="labelLabel" destination="opf-006" id="opf-o02"/>
+                <outlet property="valueLabel" destination="opf-007" id="opf-o03"/>
+                <outlet property="callButton" destination="opf-008" id="opf-o04"/>
+                <outlet property="cardBottom" destination="opf-c-cb" id="opf-o05"/>
+                <outlet property="rowBottom" destination="opf-rb" id="opf-o06"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="phone" catalog="system" width="128" height="115"/>
+    </resources>
+</document>

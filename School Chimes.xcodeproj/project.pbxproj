@@ -4757,6 +4757,7 @@
 		842FE3CB304B0078006C5D12 /* Cells */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Cells; sourceTree = "<group>"; };
 		842FE3CD304B0078006C5D12 /* Models */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Models; sourceTree = "<group>"; };
 		842FE3D4304B0078006C5D12 /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Views; sourceTree = "<group>"; };
+		84A4434C30B852F300D6BCA7 /* OneViewReport */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = OneViewReport; sourceTree = "<group>"; };
 		FA81631A2F3314B000ADA8F3 /* Flavours */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (1827E91E2F90C1B300B33B20 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 1868A7562FAC797000831144 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 186E624E2FE9206900BAF454 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Flavours; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -5817,6 +5818,7 @@
 		842FBABA2D0BEDBF007C0B51 /* StudentReport */ = {
 			isa = PBXGroup;
 			children = (
+				84A4434C30B852F300D6BCA7 /* OneViewReport */,
 				842FBAB42D0BEDBF007C0B51 /* ReportStudentListVC.swift */,
 				842FBAB52D0BEDBF007C0B51 /* ReportStudentListVC.xib */,
 				842FBAB62D0BEDBF007C0B51 /* ReportStudentTVC.swift */,
@@ -7256,6 +7258,7 @@
 				842FE3CB304B0078006C5D12 /* Cells */,
 				842FE3CD304B0078006C5D12 /* Models */,
 				842FE3D4304B0078006C5D12 /* Views */,
+				84A4434C30B852F300D6BCA7 /* OneViewReport */,
 			);
 			name = "SRI SUDHA DHONE";
 			packageProductDependencies = (
@@ -7303,6 +7306,7 @@
 				842FE3CB304B0078006C5D12 /* Cells */,
 				842FE3CD304B0078006C5D12 /* Models */,
 				842FE3D4304B0078006C5D12 /* Views */,
+				84A4434C30B852F300D6BCA7 /* OneViewReport */,
 			);
 			name = "SRI KALAIVANI VIDHAYALA";
 			packageProductDependencies = (
@@ -7350,6 +7354,7 @@
 				842FE3CB304B0078006C5D12 /* Cells */,
 				842FE3CD304B0078006C5D12 /* Models */,
 				842FE3D4304B0078006C5D12 /* Views */,
+				84A4434C30B852F300D6BCA7 /* OneViewReport */,
 			);
 			name = "WISDOM GROUP";
 			packageProductDependencies = (
@@ -7415,6 +7420,7 @@
 				842FE3CB304B0078006C5D12 /* Cells */,
 				842FE3CD304B0078006C5D12 /* Models */,
 				842FE3D4304B0078006C5D12 /* Views */,
+				84A4434C30B852F300D6BCA7 /* OneViewReport */,
 			);
 			name = "School Chimes";
 			packageProductDependencies = (

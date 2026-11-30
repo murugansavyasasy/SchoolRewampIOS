@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportExamTabsTVC" rowHeight="68" id="oxt-001" customClass="OneViewReportExamTabsTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="68"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="oxt-001" id="oxt-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="68"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Track" id="oxt-003">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="oxt-004">
+    <subviews>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="custom" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oxt-005">
+    <constraints>
+        <constraint firstAttribute="height" constant="44" id="oxt-c10"/>
+    </constraints>
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <state key="normal" title="Overview">
+        <color key="titleColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </state>
+    <connections>
+        <action selector="overviewAct:" destination="oxt-001" eventType="touchUpInside" id="oxt-005a"/>
+    </connections>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="custom" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oxt-006">
+    <constraints>
+        <constraint firstAttribute="height" constant="44" id="oxt-c11"/>
+    </constraints>
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <state key="normal" title="Subjects">
+        <color key="titleColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </state>
+    <connections>
+        <action selector="subjectsAct:" destination="oxt-001" eventType="touchUpInside" id="oxt-006a"/>
+    </connections>
+</button>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" red="0.901961" green="0.917647" blue="0.941176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <constraints>
+<constraint firstItem="oxt-004" firstAttribute="top" secondItem="oxt-003" secondAttribute="top" constant="4" id="oxt-p004t"/>
+<constraint firstItem="oxt-004" firstAttribute="leading" secondItem="oxt-003" secondAttribute="leading" constant="4" id="oxt-p004l"/>
+<constraint firstItem="oxt-003" firstAttribute="trailing" secondItem="oxt-004" secondAttribute="trailing" constant="4" id="oxt-p004r"/>
+<constraint firstItem="oxt-003" firstAttribute="bottom" secondItem="oxt-004" secondAttribute="bottom" constant="4" id="oxt-p004b"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="oxt-003" firstAttribute="top" secondItem="oxt-002" secondAttribute="top" constant="0" id="oxt-c01"/>
+<constraint firstItem="oxt-003" firstAttribute="leading" secondItem="oxt-002" secondAttribute="leading" constant="16" id="oxt-c02"/>
+<constraint firstItem="oxt-002" firstAttribute="trailing" secondItem="oxt-003" secondAttribute="trailing" constant="16" id="oxt-c03"/>
+<constraint firstItem="oxt-002" firstAttribute="bottom" secondItem="oxt-003" secondAttribute="bottom" constant="16" id="oxt-c04"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="trackView" destination="oxt-003" id="oxt-o00"/>
+                <outlet property="overviewButton" destination="oxt-005" id="oxt-o01"/>
+                <outlet property="subjectsButton" destination="oxt-006" id="oxt-o02"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>

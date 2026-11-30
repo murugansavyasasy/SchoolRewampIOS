@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportHostelRoomTVC" rowHeight="80" id="ohr-001" customClass="OneViewReportHostelRoomTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="80"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="ohr-001" id="ohr-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="80"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" customClass="OneViewReportCardView" customModuleProvider="target" userLabel="Card" id="ohr-003">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-004">
+    <subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Room Tile" id="ohr-at">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-as">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Room" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-aa">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-av">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ohr-as" firstAttribute="top" secondItem="ohr-at" secondAttribute="top" constant="12" id="ohr-ac1"/>
+<constraint firstItem="ohr-as" firstAttribute="leading" secondItem="ohr-at" secondAttribute="leading" constant="12" id="ohr-ac2"/>
+<constraint firstItem="ohr-at" firstAttribute="trailing" secondItem="ohr-as" secondAttribute="trailing" constant="12" id="ohr-ac3"/>
+<constraint firstItem="ohr-at" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ohr-as" secondAttribute="bottom" constant="12" id="ohr-ac4"/>
+    </constraints>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Bed Tile" id="ohr-bt">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-bs">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Bed" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-ba">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-bv">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ohr-bs" firstAttribute="top" secondItem="ohr-bt" secondAttribute="top" constant="12" id="ohr-bc1"/>
+<constraint firstItem="ohr-bs" firstAttribute="leading" secondItem="ohr-bt" secondAttribute="leading" constant="12" id="ohr-bc2"/>
+<constraint firstItem="ohr-bt" firstAttribute="trailing" secondItem="ohr-bs" secondAttribute="trailing" constant="12" id="ohr-bc3"/>
+<constraint firstItem="ohr-bt" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ohr-bs" secondAttribute="bottom" constant="12" id="ohr-bc4"/>
+    </constraints>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Floor Tile" id="ohr-ct">
+    <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-cs">
+    <subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Floor" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-ca">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" red="0.356863" green="0.403922" blue="0.482353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="—" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ohr-cv">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+    <color key="textColor" red="0.058824" green="0.117647" blue="0.200000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ohr-cs" firstAttribute="top" secondItem="ohr-ct" secondAttribute="top" constant="12" id="ohr-cc1"/>
+<constraint firstItem="ohr-cs" firstAttribute="leading" secondItem="ohr-ct" secondAttribute="leading" constant="12" id="ohr-cc2"/>
+<constraint firstItem="ohr-ct" firstAttribute="trailing" secondItem="ohr-cs" secondAttribute="trailing" constant="12" id="ohr-cc3"/>
+<constraint firstItem="ohr-ct" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="ohr-cs" secondAttribute="bottom" constant="12" id="ohr-cc4"/>
+    </constraints>
+</view>
+    </subviews>
+</stackView>
+    </subviews>
+    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    <constraints>
+<constraint firstItem="ohr-004" firstAttribute="top" secondItem="ohr-003" secondAttribute="top" constant="0" id="ohr-c20"/>
+<constraint firstItem="ohr-004" firstAttribute="leading" secondItem="ohr-003" secondAttribute="leading" constant="16" id="ohr-c21"/>
+<constraint firstItem="ohr-003" firstAttribute="trailing" secondItem="ohr-004" secondAttribute="trailing" constant="16" id="ohr-c22"/>
+<constraint firstItem="ohr-003" firstAttribute="bottom" secondItem="ohr-004" secondAttribute="bottom" constant="0" id="ohr-rb"/>
+    </constraints>
+</view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+<constraint firstItem="ohr-003" firstAttribute="top" secondItem="ohr-002" secondAttribute="top" constant="0" id="ohr-c01"/>
+<constraint firstItem="ohr-003" firstAttribute="leading" secondItem="ohr-002" secondAttribute="leading" constant="16" id="ohr-c02"/>
+<constraint firstItem="ohr-002" firstAttribute="trailing" secondItem="ohr-003" secondAttribute="trailing" constant="16" id="ohr-c03"/>
+<constraint firstItem="ohr-002" firstAttribute="bottom" secondItem="ohr-003" secondAttribute="bottom" constant="0" id="ohr-cb"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="cardView" destination="ohr-003" id="ohr-o00"/>
+                <outlet property="cardBottom" destination="ohr-cb" id="ohr-o01"/>
+                <outlet property="rowBottom" destination="ohr-rb" id="ohr-o02"/>
+                <outlet property="roomTile" destination="ohr-at" id="ohr-o03"/>
+                <outlet property="roomCaption" destination="ohr-aa" id="ohr-o04"/>
+                <outlet property="roomValue" destination="ohr-av" id="ohr-o05"/>
+                <outlet property="bedTile" destination="ohr-bt" id="ohr-o06"/>
+                <outlet property="bedCaption" destination="ohr-ba" id="ohr-o07"/>
+                <outlet property="bedValue" destination="ohr-bv" id="ohr-o08"/>
+                <outlet property="floorTile" destination="ohr-ct" id="ohr-o09"/>
+                <outlet property="floorCaption" destination="ohr-ca" id="ohr-o10"/>
+                <outlet property="floorValue" destination="ohr-cv" id="ohr-o11"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+</document>

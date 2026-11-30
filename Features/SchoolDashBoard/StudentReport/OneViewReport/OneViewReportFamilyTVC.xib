@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportFamilyTVC" rowHeight="360" id="ovy-00-001" customClass="OneViewReportFamilyTVC" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="360"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="ovy-00-001" id="ovy-00-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="360"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Card" id="ovy-00-003">
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-00-004">
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Title Row" id="ovy-00-005">
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Family" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-00-006">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-00-007">
+                                                <state key="normal" title="Profile"/>
+                                                <connections>
+                                                    <action selector="profileAct:" destination="ovy-00-001" eventType="touchUpInside" id="ovy-00-a01"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Father Row" id="ovy-r1-001">
+    <subviews>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Separator" id="ovy-r1-002">
+            <constraints>
+                <constraint firstAttribute="height" constant="1" id="ovy-r1-c03"/>
+            </constraints>
+            <color key="backgroundColor" red="0.886275" green="0.909804" blue="0.941176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </view>
+        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r1-003">
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r1-007">
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Father" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r1-004">
+    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+    <color key="textColor" red="0.392157" green="0.454902" blue="0.545098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="-" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r1-005">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                    </subviews>
+                </stackView>
+                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r1-006">
+    <constraints>
+        <constraint firstAttribute="width" constant="44" id="ovy-r1-c01"/>
+        <constraint firstAttribute="height" constant="44" id="ovy-r1-c02"/>
+    </constraints>
+    <color key="backgroundColor" red="0.909804" green="0.941176" blue="0.996078" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <state key="normal" image="phone" catalog="system"/>
+    <connections>
+        <action selector="callAct:" destination="ovy-00-001" eventType="touchUpInside" id="ovy-r1-a01"/>
+    </connections>
+</button>
+            </subviews>
+            <edgeInsets key="layoutMargins" top="12" left="0.0" bottom="12" right="0.0"/>
+        </stackView>
+    </subviews>
+</stackView><stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Mother Row" id="ovy-r2-001">
+    <subviews>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Separator" id="ovy-r2-002">
+            <constraints>
+                <constraint firstAttribute="height" constant="1" id="ovy-r2-c03"/>
+            </constraints>
+            <color key="backgroundColor" red="0.886275" green="0.909804" blue="0.941176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </view>
+        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r2-003">
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r2-007">
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Mother" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r2-004">
+    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+    <color key="textColor" red="0.392157" green="0.454902" blue="0.545098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="-" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r2-005">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                    </subviews>
+                </stackView>
+                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r2-006">
+    <constraints>
+        <constraint firstAttribute="width" constant="44" id="ovy-r2-c01"/>
+        <constraint firstAttribute="height" constant="44" id="ovy-r2-c02"/>
+    </constraints>
+    <color key="backgroundColor" red="0.909804" green="0.941176" blue="0.996078" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <state key="normal" image="phone" catalog="system"/>
+    <connections>
+        <action selector="callAct:" destination="ovy-00-001" eventType="touchUpInside" id="ovy-r2-a01"/>
+    </connections>
+</button>
+            </subviews>
+            <edgeInsets key="layoutMargins" top="12" left="0.0" bottom="12" right="0.0"/>
+        </stackView>
+    </subviews>
+</stackView><stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Guardian Row" id="ovy-r3-001">
+    <subviews>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Separator" id="ovy-r3-002">
+            <constraints>
+                <constraint firstAttribute="height" constant="1" id="ovy-r3-c03"/>
+            </constraints>
+            <color key="backgroundColor" red="0.886275" green="0.909804" blue="0.941176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </view>
+        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r3-003">
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r3-007">
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Guardian" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r3-004">
+    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+    <color key="textColor" red="0.392157" green="0.454902" blue="0.545098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="-" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r3-005">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                    </subviews>
+                </stackView>
+                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r3-006">
+    <constraints>
+        <constraint firstAttribute="width" constant="44" id="ovy-r3-c01"/>
+        <constraint firstAttribute="height" constant="44" id="ovy-r3-c02"/>
+    </constraints>
+    <color key="backgroundColor" red="0.909804" green="0.941176" blue="0.996078" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <state key="normal" image="phone" catalog="system"/>
+    <connections>
+        <action selector="callAct:" destination="ovy-00-001" eventType="touchUpInside" id="ovy-r3-a01"/>
+    </connections>
+</button>
+            </subviews>
+            <edgeInsets key="layoutMargins" top="12" left="0.0" bottom="12" right="0.0"/>
+        </stackView>
+    </subviews>
+</stackView><stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Sibling Row" id="ovy-r4-001">
+    <subviews>
+        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" userLabel="Separator" id="ovy-r4-002">
+            <constraints>
+                <constraint firstAttribute="height" constant="1" id="ovy-r4-c03"/>
+            </constraints>
+            <color key="backgroundColor" red="0.886275" green="0.909804" blue="0.941176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </view>
+        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r4-003">
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r4-007">
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Sibling in this school" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r4-004">
+    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+    <color key="textColor" red="0.392157" green="0.454902" blue="0.545098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="-" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ovy-r4-005">
+    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+    <color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    <nil key="highlightedColor"/>
+</label>
+                    </subviews>
+                </stackView>
+                
+            </subviews>
+            <edgeInsets key="layoutMargins" top="12" left="0.0" bottom="12" right="0.0"/>
+        </stackView>
+    </subviews>
+</stackView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="ovy-00-004" firstAttribute="top" secondItem="ovy-00-003" secondAttribute="top" constant="16" id="ovy-00-c01"/>
+                            <constraint firstItem="ovy-00-004" firstAttribute="leading" secondItem="ovy-00-003" secondAttribute="leading" constant="18" id="ovy-00-c02"/>
+                            <constraint firstAttribute="trailing" secondItem="ovy-00-004" secondAttribute="trailing" constant="18" id="ovy-00-c03"/>
+                            <constraint firstAttribute="bottom" secondItem="ovy-00-004" secondAttribute="bottom" constant="8" id="ovy-00-c04"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                <constraints>
+                    <constraint firstItem="ovy-00-003" firstAttribute="top" secondItem="ovy-00-002" secondAttribute="top" constant="8" id="ovy-00-c05"/>
+                    <constraint firstItem="ovy-00-003" firstAttribute="leading" secondItem="ovy-00-002" secondAttribute="leading" constant="16" id="ovy-00-c06"/>
+                    <constraint firstAttribute="trailing" secondItem="ovy-00-003" secondAttribute="trailing" constant="16" id="ovy-00-c07"/>
+                    <constraint firstAttribute="bottom" secondItem="ovy-00-003" secondAttribute="bottom" constant="24" id="ovy-00-c08"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="cardView" destination="ovy-00-003" id="ovy-00-o01"/>
+                <outlet property="titleLabel" destination="ovy-00-006" id="ovy-00-o02"/>
+                <outlet property="profileButton" destination="ovy-00-007" id="ovy-00-o03"/>
+                <outlet property="fatherRow" destination="ovy-r1-001" id="ovy-00-o04"/>
+                <outlet property="fatherSeparator" destination="ovy-r1-002" id="ovy-00-o05"/>
+                <outlet property="fatherCaptionLabel" destination="ovy-r1-004" id="ovy-00-o06"/>
+                <outlet property="fatherValueLabel" destination="ovy-r1-005" id="ovy-00-o07"/>
+                <outlet property="fatherCallButton" destination="ovy-r1-006" id="ovy-00-o08"/>
+                <outlet property="motherRow" destination="ovy-r2-001" id="ovy-00-o09"/>
+                <outlet property="motherSeparator" destination="ovy-r2-002" id="ovy-00-o10"/>
+                <outlet property="motherCaptionLabel" destination="ovy-r2-004" id="ovy-00-o11"/>
+                <outlet property="motherValueLabel" destination="ovy-r2-005" id="ovy-00-o12"/>
+                <outlet property="motherCallButton" destination="ovy-r2-006" id="ovy-00-o13"/>
+                <outlet property="guardianRow" destination="ovy-r3-001" id="ovy-00-o14"/>
+                <outlet property="guardianSeparator" destination="ovy-r3-002" id="ovy-00-o15"/>
+                <outlet property="guardianCaptionLabel" destination="ovy-r3-004" id="ovy-00-o16"/>
+                <outlet property="guardianValueLabel" destination="ovy-r3-005" id="ovy-00-o17"/>
+                <outlet property="guardianCallButton" destination="ovy-r3-006" id="ovy-00-o18"/>
+                <outlet property="siblingRow" destination="ovy-r4-001" id="ovy-00-o19"/>
+                <outlet property="siblingSeparator" destination="ovy-r4-002" id="ovy-00-o20"/>
+                <outlet property="siblingCaptionLabel" destination="ovy-r4-004" id="ovy-00-o21"/>
+                <outlet property="siblingValueLabel" destination="ovy-r4-005" id="ovy-00-o22"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="phone" catalog="system" width="128" height="115"/>
+    </resources>
+</document>
