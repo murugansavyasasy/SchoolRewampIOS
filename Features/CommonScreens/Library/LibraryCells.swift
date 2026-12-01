@@ -50,9 +50,9 @@ enum LibraryCardStyle {
     /// Soft card: hairline border plus a very light shadow so rows lift off the
     /// grey background. The corner radius comes from the xib.
     static func applyCard(to view: UIView) {
-        view.layer.borderWidth = 1
-        view.layer.borderColor = UIColor.separator.withAlphaComponent(0.25).cgColor
-        view.layer.shadowColor = UIColor.black.cgColor
+//        view.layer.borderWidth = 1
+//        view.layer.borderColor = UIColor.separator.withAlphaComponent(0.25).cgColor
+//        view.layer.shadowColor = UIColor.black.cgColor
         view.layer.shadowOpacity = 0.05
         view.layer.shadowOffset = CGSize(width: 0, height: 2)
         view.layer.shadowRadius = 4
@@ -67,7 +67,7 @@ enum LibraryCardStyle {
 
     /// Light grey strip behind the date / amount grids.
     static func applyStrip(to view: UIView) {
-        view.backgroundColor = UIColor.separator.withAlphaComponent(0.14)
+        view.backgroundColor = UIColor.systemGray6
     }
 
     /// Fills a value label, falling back to a dash when the API sent nothing.
