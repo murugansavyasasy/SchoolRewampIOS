@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+<tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="OneViewReportFeeTotalTVC" rowHeight="520" id="oft-cell43" customClass="OneViewReportFeeTotalTVC" customModuleProvider="target">
+<rect key="frame" x="0.0" y="0.0" width="393" height="520"/>
+<autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+<tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="oft-cell43" id="oft-cv44">
+<rect key="frame" x="0.0" y="0.0" width="393" height="520"/>
+<autoresizingMask key="autoresizingMask"/>
+<subviews>
+<view contentMode="scaleToFill" userLabel="Card" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v38">
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v37">
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v05">
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v04">
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="TOTAL FEE" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v01">
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+<color key="textColor" red="0.392157" green="0.454902" blue="0.545098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="₹42,000.00" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v02">
+<fontDescription key="fontDescription" type="system" weight="bold" pointSize="32"/>
+<color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="71.43% paid" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" customClass="StudentFeePillLabel" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v03">
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+<color key="textColor" red="0.188235" green="0.368627" blue="0.717647" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="₹10,500.00 still due" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v06">
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+<color key="textColor" red="0.760784" green="0.254902" blue="0.047059" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v11">
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Collected over time" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v07">
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+<color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+<view contentMode="scaleToFill" customClass="OneViewReportFeeCollectionChartView" customModuleProvider="target" userLabel="Chart" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v08">
+<color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<constraints>
+<constraint firstAttribute="height" constant="190" id="oft-c09"/>
+</constraints>
+</view>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="4 payments" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v10">
+<fontDescription key="fontDescription" type="system" pointSize="14"/>
+<color key="textColor" red="0.392157" green="0.454902" blue="0.545098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v36">
+<subviews>
+<view contentMode="scaleToFill" userLabel="Paid Tile" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v15">
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v14">
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Paid" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v12">
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+<color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="₹0.00" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v13">
+<fontDescription key="fontDescription" type="system" weight="bold" pointSize="15"/>
+<color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+</subviews>
+<color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<constraints>
+<constraint firstItem="oft-v14" firstAttribute="top" secondItem="oft-v15" secondAttribute="top" constant="12" id="oft-c16"/>
+<constraint firstItem="oft-v14" firstAttribute="leading" secondItem="oft-v15" secondAttribute="leading" constant="10" id="oft-c17"/>
+<constraint firstItem="oft-v15" firstAttribute="trailing" secondItem="oft-v14" secondAttribute="trailing" constant="10" id="oft-c18"/>
+<constraint firstItem="oft-v15" firstAttribute="bottom" secondItem="oft-v14" secondAttribute="bottom" constant="12" id="oft-c19"/>
+</constraints>
+</view>
+<view contentMode="scaleToFill" userLabel="Pending Tile" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v23">
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v22">
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Pending" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v20">
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+<color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="₹0.00" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v21">
+<fontDescription key="fontDescription" type="system" weight="bold" pointSize="15"/>
+<color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+</subviews>
+<color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<constraints>
+<constraint firstItem="oft-v22" firstAttribute="top" secondItem="oft-v23" secondAttribute="top" constant="12" id="oft-c24"/>
+<constraint firstItem="oft-v22" firstAttribute="leading" secondItem="oft-v23" secondAttribute="leading" constant="10" id="oft-c25"/>
+<constraint firstItem="oft-v23" firstAttribute="trailing" secondItem="oft-v22" secondAttribute="trailing" constant="10" id="oft-c26"/>
+<constraint firstItem="oft-v23" firstAttribute="bottom" secondItem="oft-v22" secondAttribute="bottom" constant="12" id="oft-c27"/>
+</constraints>
+</view>
+<view contentMode="scaleToFill" userLabel="Discount Tile" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v31">
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v30">
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="Discount" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v28">
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+<color key="textColor" red="0.270588" green="0.321569" blue="0.415686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="750" text="₹0.00" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oft-v29">
+<fontDescription key="fontDescription" type="system" weight="bold" pointSize="15"/>
+<color key="textColor" red="0.058824" green="0.090196" blue="0.164706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+</subviews>
+<color key="backgroundColor" red="0.956863" green="0.964706" blue="0.980392" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<constraints>
+<constraint firstItem="oft-v30" firstAttribute="top" secondItem="oft-v31" secondAttribute="top" constant="12" id="oft-c32"/>
+<constraint firstItem="oft-v30" firstAttribute="leading" secondItem="oft-v31" secondAttribute="leading" constant="10" id="oft-c33"/>
+<constraint firstItem="oft-v31" firstAttribute="trailing" secondItem="oft-v30" secondAttribute="trailing" constant="10" id="oft-c34"/>
+<constraint firstItem="oft-v31" firstAttribute="bottom" secondItem="oft-v30" secondAttribute="bottom" constant="12" id="oft-c35"/>
+</constraints>
+</view>
+</subviews>
+</stackView>
+</subviews>
+</stackView>
+</subviews>
+<color key="backgroundColor" red="1.000000" green="1.000000" blue="1.000000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+<constraints>
+<constraint firstItem="oft-v37" firstAttribute="top" secondItem="oft-v38" secondAttribute="top" constant="20" id="oft-c39"/>
+<constraint firstItem="oft-v37" firstAttribute="leading" secondItem="oft-v38" secondAttribute="leading" constant="20" id="oft-c40"/>
+<constraint firstItem="oft-v38" firstAttribute="trailing" secondItem="oft-v37" secondAttribute="trailing" constant="20" id="oft-c41"/>
+<constraint firstItem="oft-v38" firstAttribute="bottom" secondItem="oft-v37" secondAttribute="bottom" constant="20" id="oft-c42"/>
+</constraints>
+</view>
+</subviews>
+<color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<constraints>
+<constraint firstItem="oft-v38" firstAttribute="top" secondItem="oft-cv44" secondAttribute="top" constant="0" id="oft-c45"/>
+<constraint firstItem="oft-v38" firstAttribute="leading" secondItem="oft-cv44" secondAttribute="leading" constant="16" id="oft-c46"/>
+<constraint firstItem="oft-cv44" firstAttribute="trailing" secondItem="oft-v38" secondAttribute="trailing" constant="16" id="oft-c47"/>
+<constraint firstItem="oft-cv44" firstAttribute="bottom" secondItem="oft-v38" secondAttribute="bottom" constant="24" id="oft-c48"/>
+</constraints>
+</tableViewCellContentView>
+<color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<connections>
+<outlet property="captionLabel" destination="oft-v01" id="oft-o49"/>
+<outlet property="totalLabel" destination="oft-v02" id="oft-o50"/>
+<outlet property="badgeLabel" destination="oft-v03" id="oft-o51"/>
+<outlet property="dueLabel" destination="oft-v06" id="oft-o52"/>
+<outlet property="chartTitleLabel" destination="oft-v07" id="oft-o53"/>
+<outlet property="chartView" destination="oft-v08" id="oft-o54"/>
+<outlet property="chartNoteLabel" destination="oft-v10" id="oft-o55"/>
+<outlet property="chartSection" destination="oft-v11" id="oft-o56"/>
+<outlet property="paidCaption" destination="oft-v12" id="oft-o57"/>
+<outlet property="paidValue" destination="oft-v13" id="oft-o58"/>
+<outlet property="paidTile" destination="oft-v15" id="oft-o59"/>
+<outlet property="pendingCaption" destination="oft-v20" id="oft-o60"/>
+<outlet property="pendingValue" destination="oft-v21" id="oft-o61"/>
+<outlet property="pendingTile" destination="oft-v23" id="oft-o62"/>
+<outlet property="discountCaption" destination="oft-v28" id="oft-o63"/>
+<outlet property="discountValue" destination="oft-v29" id="oft-o64"/>
+<outlet property="discountTile" destination="oft-v31" id="oft-o65"/>
+<outlet property="mainStack" destination="oft-v37" id="oft-o66"/>
+<outlet property="cardView" destination="oft-v38" id="oft-o67"/>
+</connections>
+<point key="canvasLocation" x="0.0" y="0.0"/>
+</tableViewCell>
+    </objects>
+</document>
