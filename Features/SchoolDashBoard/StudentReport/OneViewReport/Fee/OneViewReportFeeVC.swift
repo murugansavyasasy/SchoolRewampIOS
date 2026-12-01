@@ -3,8 +3,8 @@
 //  School Chimes
 //
 //  One View Report → Fee, with two tabs:
-//    Fee details – totals card, one card per fee (with its payments) from fee-details (5),
-//                  and the discounts card from discounts (8).
+//    Fee details – total fee card (with the "Collected over time" chart) and the "Fee breakdown"
+//                  carousel, one card per fee, from fee-details (5); the discounts card from discounts (8).
 //    Payments    – receipts / received tiles, fee-type chips and receipts from receipts (6),
 //                  and the online (gateway) payments from online-payments (7).
 //  All four APIs load together; the fee-type chips reload only the receipts.
@@ -29,13 +29,17 @@ final class OneViewReportFeeVC: OneViewReportPageVC {
     private var receiptsRequest = 0
     /// Fees (by index) whose payments are all shown; the others show the first three.
     private var expandedFees = Set<Int>()
+    /// Fees (by index) whose "Payment history" is open; closed by default and when swiping away.
+    private var openHistoryFees = Set<Int>()
+    /// Fee breakdown card on screen, kept across reloads of the table.
+    private var feePage = 0
     private var sections: [OneViewReportFeeSection] = []
 
     override var pageTitle: String { "Fee".translated() }
 
     override func registerCells() {
-        for id in [OneViewReportExamTabsTVC.id, OneViewReportFeeBreakdownTVC.id, OneViewReportFeeItemTVC.id,
-                   OneViewReportFeePaymentTVC.id, OneViewReportFeeNoteTVC.id, OneViewReportFeeShowAllTVC.id, OneViewReportFeeDiscountRowTVC.id,
+        for id in [OneViewReportExamTabsTVC.id, OneViewReportFeeTotalTVC.id, OneViewReportFeeCarouselTVC.id,
+                   OneViewReportFeeDiscountRowTVC.id,
                    OneViewReportFeeReceiptStatsTVC.id, OneViewReportAttendanceTermChipsTVC.id,
                    OneViewReportFeeReceiptRowTVC.id, OneViewReportFeeOnlinePaymentTVC.id] {
             tableView.register(UINib(nibName: id, bundle: nil), forCellReuseIdentifier: id)
@@ -57,6 +61,8 @@ final class OneViewReportFeeVC: OneViewReportPageVC {
             case .feeDetails:
                 feeState = nil
                 expandedFees = []
+                openHistoryFees = []
+                feePage = 0
                 fetch(api, generation: current) { [weak self] (state: OneViewReportLoadState<OneViewReportFeeDetailsData>) in
                     self?.feeState = state
                     self?.finish(api)
@@ -117,15 +123,15 @@ final class OneViewReportFeeVC: OneViewReportPageVC {
         var result: [OneViewReportFeeSection] = []
         switch feeState {
         case .loaded(let data)?:
-            let cards = OneViewReportFeeBuilder.feeCards(data, expanded: expandedFees)
-            let totals = OneViewReportFeeBuilder.totals(data)
-            if totals.hasValues || !cards.isEmpty {
-                result.append(OneViewReportFeeSection(rows: [.totals(totals)]))
+            let cards = OneViewReportFeeBuilder.feeCards(data, openHistory: openHistoryFees, expanded: expandedFees)
+            let total = OneViewReportFeeBuilder.totalCard(data)
+            if total.hasValues || !cards.isEmpty {
+                result.append(OneViewReportFeeSection(rows: [.totalFee(total)]))
             }
-            for (i, card) in cards.enumerated() {
-                result.append(OneViewReportFeeSection(header: i == 0 ? "Fee breakdown".translated() : nil, rows: card))
+            if !cards.isEmpty {
+                result.append(OneViewReportFeeSection(rows: [.feeCards(cards)]))
             }
-            if cards.isEmpty && !totals.hasValues {
+            if cards.isEmpty && !total.hasValues {
                 result.append(OneViewReportFeeSection(rows: [.message(title: "Fee details".translated(), text: "No fee assigned for this year.".translated(), retry: nil)]))
             }
         case .empty?:
@@ -204,6 +210,40 @@ final class OneViewReportFeeVC: OneViewReportPageVC {
         return result
     }
 
+    /// Opens / closes the payment history of the fee at `index`.
+    private func toggleHistory(of index: Int) {
+        if openHistoryFees.contains(index) {
+            openHistoryFees.remove(index)
+            expandedFees.remove(index)
+        } else {
+            openHistoryFees.insert(index)
+        }
+        rebuild()
+    }
+
+    /// Another fee card is on screen: close any open payment history so the row shrinks back.
+    private func showFeePage(_ page: Int) {
+        feePage = page
+        guard !openHistoryFees.isEmpty || !expandedFees.isEmpty else { return }
+        openHistoryFees = []
+        expandedFees = []
+        rebuild()
+    }
+
+    /// Shows all payments of the fee at `index` in its card, or back to the first three.
+    private func togglePayments(of index: Int) {
+        let wasExpanded = expandedFees.contains(index)
+        if wasExpanded { expandedFees.remove(index) } else { expandedFees.insert(index) }
+        rebuild()
+        // After collapsing, keep the carousel on screen.
+        if wasExpanded, let section = sections.firstIndex(where: {
+            if case .feeCards? = $0.rows.first { return true }
+            return false
+        }) {
+            tableView.scrollToRow(at: IndexPath(row: 0, section: section), at: .top, animated: false)
+        }
+    }
+
     private func select(_ tab: OneViewReportExamTab) {
         guard tab != selectedTab else { return }
         selectedTab = tab
@@ -262,25 +302,16 @@ extension OneViewReportFeeVC: UITableViewDataSource, UITableViewDelegate {
             cell.configure(tab)
             cell.onSelect = { [weak self] tab in self?.select(tab) }
             return cell
-        case .totals(let totals):
-            let cell = dequeue(OneViewReportFeeBreakdownTVC.id, OneViewReportFeeBreakdownTVC.self)
-            cell.configure(totals)
+        case .totalFee(let card):
+            let cell = dequeue(OneViewReportFeeTotalTVC.id, OneViewReportFeeTotalTVC.self)
+            cell.configure(card)
             return cell
-        case .feeItem(let fee):
-            let cell = dequeue(OneViewReportFeeItemTVC.id, OneViewReportFeeItemTVC.self)
-            cell.configure(fee)
-            return cell
-        case let .feePayment(payment, title):
-            let cell = dequeue(OneViewReportFeePaymentTVC.id, OneViewReportFeePaymentTVC.self)
-            cell.configure(payment, title: title)
-            return cell
-        case .feeNote(let note):
-            let cell = dequeue(OneViewReportFeeNoteTVC.id, OneViewReportFeeNoteTVC.self)
-            cell.configure(note)
-            return cell
-        case let .feeShowAll(_, count, isExpanded):
-            let cell = dequeue(OneViewReportFeeShowAllTVC.id, OneViewReportFeeShowAllTVC.self)
-            cell.configure(count: count, isExpanded: isExpanded)
+        case .feeCards(let cards):
+            let cell = dequeue(OneViewReportFeeCarouselTVC.id, OneViewReportFeeCarouselTVC.self)
+            cell.configure(cards: cards, page: feePage, width: tableView.bounds.width)
+            cell.onPageChange = { [weak self] page in self?.showFeePage(page) }
+            cell.onToggle = { [weak self] index in self?.togglePayments(of: index) }
+            cell.onHistoryToggle = { [weak self] index in self?.toggleHistory(of: index) }
             return cell
         case .discount(let item):
             let cell = dequeue(OneViewReportFeeDiscountRowTVC.id, OneViewReportFeeDiscountRowTVC.self)
@@ -315,14 +346,6 @@ extension OneViewReportFeeVC: UITableViewDataSource, UITableViewDelegate {
         switch sections[indexPath.section].rows[indexPath.row] {
         case let .message(_, _, retry?):
             reloadOne(retry)
-        case let .feeShowAll(feeIndex, _, isExpanded):
-            // Show all payments of this fee, or back to the first three.
-            if isExpanded { expandedFees.remove(feeIndex) } else { expandedFees.insert(feeIndex) }
-            rebuild()
-            // After collapsing, keep the fee card on screen.
-            if isExpanded {
-                tableView.scrollToRow(at: IndexPath(row: 0, section: indexPath.section), at: .none, animated: false)
-            }
         default:
             break
         }

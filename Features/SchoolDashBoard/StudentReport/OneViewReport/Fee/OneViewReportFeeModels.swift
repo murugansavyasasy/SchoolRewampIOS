@@ -28,8 +28,52 @@ enum OneViewReportFeeItemStatus {
     case paid, unpaid, notAssigned
 }
 
-/// One fee in "Fee breakdown".
-struct OneViewReportFeeItemCard {
+/// "Total fee" card at the top of the Fee details tab.
+struct OneViewReportFeeTotalCard {
+    let total: String
+    /// "71.43% paid"; "" when the API sends no percentage.
+    let badge: String
+    /// "₹10,500.00"; shown as "… still due" (or "Fully paid" when nothing is pending).
+    let pending: String
+    let isFullyPaid: Bool
+    let paid: String
+    let discount: String
+    /// "Collected over time"; nil when no payment has a date.
+    let chart: OneViewReportFeeCollectionChart?
+    /// "4 payments · latest ₹6,000 on 15 Oct 2026"
+    let chartNote: String
+
+    /// The card is shown whenever the API sends amounts, even when they are all ₹0.00.
+    var hasValues: Bool { [total, paid, pending, discount].contains { !$0.isEmpty } }
+}
+
+/// Step chart of the money collected month by month (OneViewReportFeeCollectionChartView).
+struct OneViewReportFeeCollectionChart {
+    struct Point {
+        /// Months from the start of the first month (1.5 = middle of the second month).
+        let position: CGFloat
+        /// Total collected up to and including this payment.
+        let total: Double
+    }
+    /// "Jun", "Jul", … one per month slot.
+    let months: [String]
+    let points: [Point]
+    /// Top of the y axis.
+    let maxValue: Double
+    /// Fee minus discount: the dark line.
+    let payable: Double
+    /// "Payable ₹40,500"
+    let payableText: String
+    /// "₹10,500 due"; "" when nothing is pending.
+    let dueText: String
+    /// y-axis labels from bottom to top ("₹0", "₹14K", "₹28K", "₹42K").
+    let axisLabels: [String]
+}
+
+/// One card of the "Fee breakdown" carousel.
+struct OneViewReportFeeCard {
+    /// Position in the API list (used to remember which cards show all payments).
+    let index: Int
     let name: String
     let group: String
     let status: OneViewReportFeeItemStatus
@@ -37,26 +81,47 @@ struct OneViewReportFeeItemCard {
     let paid: String
     let pending: String
     let discount: String
-    /// Numbers for the thin bar.
+    /// Numbers for the bar.
     let paidValue: Double
     let pendingValue: Double
     let discountValue: Double
+    /// Payments shown when the history is open (the first three until "Show all" is tapped).
+    let payments: [OneViewReportFeeHistoryItem]
+    let paymentCount: Int
+    /// "Payment history" opened with its chevron (closed by default).
+    let isHistoryOpen: Bool
+    /// Every payment shown ("Show all N payments" tapped).
+    let isExpanded: Bool
+    let carried: [OneViewReportFeeCarryItem]
 }
 
-/// One payment under a fee.
-struct OneViewReportFeePaymentItem {
+/// One row of "Payment history".
+struct OneViewReportFeeHistoryItem {
+    let day: String
+    /// "JUN"
+    let month: String
+    let year: String
     /// "₹10,000.00 paid"
     let title: String
-    let date: String
     /// "Given ₹… · Discount ₹… · Balance ₹…"
     let meta: String
+}
+
+/// One row of "Carried over from last year".
+struct OneViewReportFeeCarryItem {
+    let name: String
+    let group: String
+    /// "₹500.00 paid"
+    let paid: String
+    /// Nothing paid yet (amount missing or 0): the row shows "Not paid yet".
+    let isUnpaid: Bool
 }
 
 struct OneViewReportFeeDiscountItem {
     let type: String
     /// "Tuition Fee · Term 1 · 15 Jul 2026"
     let meta: String
-    /// "−₹500.00"
+    /// "₹500.00"
     let amount: String
 }
 
@@ -82,13 +147,9 @@ struct OneViewReportFeeOnlineItem {
 
 enum OneViewReportFeeRow {
     case tabs(OneViewReportExamTab)
-    case totals(OneViewReportFeeBreakdown)
-    case feeItem(OneViewReportFeeItemCard)
-    /// `title` ("2 payments") is shown above the first payment of a fee.
-    case feePayment(OneViewReportFeePaymentItem, title: String?)
-    case feeNote(String)
-    /// "Show all N payments" under a fee with more than `paymentPreviewCount` payments.
-    case feeShowAll(feeIndex: Int, count: Int, isExpanded: Bool)
+    case totalFee(OneViewReportFeeTotalCard)
+    /// "Fee breakdown" carousel, one card per fee.
+    case feeCards([OneViewReportFeeCard])
     case discount(OneViewReportFeeDiscountItem)
     case receiptStats(count: String, total: String)
     /// nil = All.
@@ -125,27 +186,154 @@ enum OneViewReportFeeBuilder {
         T.clean(text).isEmpty ? "—" : T.clean(text)
     }
 
-    // MARK: Fee details (API 5)
-
-    static func totals(_ data: OneViewReportFeeDetailsData) -> OneViewReportFeeBreakdown {
-        let paidPercent = T.clean(data.paid_percentage)
-        return OneViewReportFeeBreakdown(caption: "Total fee".translated(), total: data.total_fee_amount,
-                                         paid: data.total_paid_amount, pending: data.total_pending_amount,
-                                         discount: data.total_discount_amount,
-                                         badge: paidPercent.isEmpty ? "" : "\(paidPercent)% \("paid".translated())")
+    /// "15/06/2026" → Date (nil when empty or not DD/MM/YYYY).
+    private static func parseDate(_ text: String?) -> Date? {
+        let input = DateFormatter()
+        input.locale = Locale(identifier: "en_US_POSIX")
+        input.dateFormat = "dd/MM/yyyy"
+        return input.date(from: T.clean(text))
     }
 
-    /// One card per fee: the fee, its payments and the carried-over note.
-    /// Payments shown under a fee before "Show all N payments" is tapped.
+    /// 6000 → "₹6,000"; keeps the paise only when there are some (6000.5 → "₹6,000.50").
+    private static func short(_ value: Double, symbol: String) -> String {
+        let text = FeeAmount.format(value, symbol: symbol)
+        return text.hasSuffix(".00") ? String(text.dropLast(3)) : text
+    }
+
+    /// Axis label: 42000 → "₹42K", 250000 → "₹2.5L".
+    private static func compact(_ value: Double, symbol: String) -> String {
+        func trimmed(_ v: Double) -> String { v == v.rounded() ? String(Int(v)) : String(format: "%.1f", v) }
+        if value >= 100_000 { return symbol + trimmed(value / 100_000) + "L" }
+        if value >= 1_000 { return symbol + trimmed(value / 1_000) + "K" }
+        return symbol + trimmed(value)
+    }
+
+    // MARK: Fee details (API 5)
+
+    static func totalCard(_ data: OneViewReportFeeDetailsData) -> OneViewReportFeeTotalCard {
+        let paidPercent = T.clean(data.paid_percentage)
+        let pending = T.clean(data.total_pending_amount)
+        let symbol = [data.total_fee_amount, data.total_paid_amount].map { FeeAmount.symbol($0) }.first { !$0.isEmpty } ?? ""
+
+        // Payments of every fee, added up per day (one receipt is split across fees).
+        var byDay: [Date: Double] = [:]
+        var count = 0
+        for fee in data.fees ?? [] {
+            for payment in fee.paid_details ?? [] {
+                guard let day = parseDate(payment.paid_date) else { continue }
+                if byDay[day] == nil { count += 1 }
+                byDay[day, default: 0] += FeeAmount.value(payment.paid_amount)
+            }
+        }
+        let days = byDay.keys.sorted()
+        var note = ""
+        if let last = days.last {
+            let output = DateFormatter()
+            output.dateFormat = "d MMM yyyy"
+            note = "\(count) \((count == 1 ? "payment" : "payments").translated()) · \("latest".translated()) "
+                + "\(short(byDay[last] ?? 0, symbol: symbol)) \("on".translated()) \(output.string(from: last))"
+        }
+
+        return OneViewReportFeeTotalCard(
+            total: T.clean(data.total_fee_amount),
+            badge: paidPercent.isEmpty ? "" : "\(paidPercent)% \("paid".translated())",
+            pending: pending,
+            isFullyPaid: !pending.isEmpty && FeeAmount.value(pending) <= 0,
+            paid: T.clean(data.total_paid_amount),
+            discount: T.clean(data.total_discount_amount),
+            chart: chart(data, byDay: byDay, symbol: symbol),
+            chartNote: note)
+    }
+
+    /// Cumulative payments per month, from the first payment's month to this month
+    /// (at most twelve months after the last payment).
+    private static func chart(_ data: OneViewReportFeeDetailsData, byDay: [Date: Double], symbol: String) -> OneViewReportFeeCollectionChart? {
+        let days = byDay.keys.sorted()
+        guard let first = days.first, let last = days.last else { return nil }
+        let calendar = Calendar(identifier: .gregorian)
+        func monthStart(_ date: Date) -> Date {
+            calendar.date(from: calendar.dateComponents([.year, .month], from: date)) ?? date
+        }
+        let firstMonth = monthStart(first)
+        func monthIndex(_ date: Date) -> Int {
+            calendar.dateComponents([.month], from: firstMonth, to: monthStart(date)).month ?? 0
+        }
+
+        let totalFee = FeeAmount.value(data.total_fee_amount)
+        let discount = FeeAmount.value(data.total_discount_amount)
+        let pending = FeeAmount.value(data.total_pending_amount)
+        let payable = max(totalFee - discount, 0)
+
+        let lastIndex = monthIndex(last)
+        // While money is still due, run the chart up to this month.
+        let endIndex = pending > 0 ? min(max(lastIndex, monthIndex(Date())), lastIndex + 12) : lastIndex
+
+        var running = 0.0
+        let points: [OneViewReportFeeCollectionChart.Point] = days.map { day in
+            running += byDay[day] ?? 0
+            let dayOfMonth = CGFloat(calendar.component(.day, from: day) - 1)
+            let length = CGFloat(calendar.range(of: .day, in: .month, for: day)?.count ?? 30)
+            return .init(position: CGFloat(monthIndex(day)) + dayOfMonth / length, total: running)
+        }
+
+        let monthFormatter = DateFormatter()
+        monthFormatter.dateFormat = "MMM"
+        let months = (0...endIndex).map { offset -> String in
+            let date = calendar.date(byAdding: .month, value: offset, to: firstMonth) ?? firstMonth
+            return monthFormatter.string(from: date)
+        }
+
+        let maxValue = max(totalFee, payable, running, 1)
+        return OneViewReportFeeCollectionChart(
+            months: months,
+            points: points,
+            maxValue: maxValue,
+            payable: payable,
+            payableText: "\("Payable".translated()) \(short(payable, symbol: symbol))",
+            dueText: pending > 0 ? "\(short(pending, symbol: symbol)) \("due".translated())" : "",
+            axisLabels: (0...3).map { compact(maxValue * Double($0) / 3, symbol: symbol) })
+    }
+
+    /// Payments shown in a fee card before "Show all N payments" is tapped.
     static let paymentPreviewCount = 3
 
+    /// One carousel card per fee.
+    /// - Parameter openHistory: indexes of the fees whose "Payment history" is open.
     /// - Parameter expanded: indexes of the fees whose payments are all shown.
-    static func feeCards(_ data: OneViewReportFeeDetailsData, expanded: Set<Int> = []) -> [[OneViewReportFeeRow]] {
-        (data.fees ?? []).enumerated().map { index, f in
+    static func feeCards(_ data: OneViewReportFeeDetailsData, openHistory: Set<Int> = [],
+                         expanded: Set<Int> = []) -> [OneViewReportFeeCard] {
+        let monthFormatter = DateFormatter()
+        monthFormatter.dateFormat = "MMM"
+        return (data.fees ?? []).enumerated().map { index, f in
             let amount = FeeAmount.value(f.amount)
             let notAssigned = amount == 0 || T.clean(f.pending_amount).isEmpty
             let status: OneViewReportFeeItemStatus = notAssigned ? .notAssigned : (T.clean(f.pending_status) == "1" ? .paid : .unpaid)
-            var rows: [OneViewReportFeeRow] = [.feeItem(OneViewReportFeeItemCard(
+
+            let payments = f.paid_details ?? []
+            let isExpanded = expanded.contains(index)
+            let visible = isExpanded ? payments : Array(payments.prefix(paymentPreviewCount))
+            let history = visible.map { p -> OneViewReportFeeHistoryItem in
+                let day = parseDate(p.paid_date)
+                return OneViewReportFeeHistoryItem(
+                    day: day.map { String(Calendar.current.component(.day, from: $0)) } ?? "—",
+                    month: day.map { monthFormatter.string(from: $0).uppercased() } ?? "",
+                    year: day.map { String(Calendar.current.component(.year, from: $0)) } ?? "",
+                    title: "\(money(p.paid_amount)) \("paid".translated())",
+                    meta: "\("Given".translated()) \(money(p.amount_given)) · \("Discount".translated()) \(money(p.discount_amount)) · \("Balance".translated()) \(money(p.pending_amount))")
+            }
+
+            // Carried-over fees: { fee_name, fee_group_type_name, paid_amount }.
+            let carried = (f.carry_over_fee ?? []).compactMap { $0.object.map(FeeRecord.init) }.map { r -> OneViewReportFeeCarryItem in
+                let paid = r.text("paid_amount", "student_paid") ?? ""
+                return OneViewReportFeeCarryItem(
+                    name: r.text("fee_name") ?? "Fee".translated(),
+                    group: r.text("fee_group_type_name") ?? "",
+                    paid: "\(paid.isEmpty ? "—" : paid) \("paid".translated())",
+                    isUnpaid: FeeAmount.value(paid) == 0)
+            }
+
+            return OneViewReportFeeCard(
+                index: index,
                 name: T.clean(f.fee_name).isEmpty ? "Fee".translated() : T.clean(f.fee_name),
                 group: T.clean(f.fee_group_type_name),
                 status: status,
@@ -153,29 +341,12 @@ enum OneViewReportFeeBuilder {
                 pending: money(f.pending_amount), discount: money(f.discount_given),
                 paidValue: FeeAmount.value(f.student_paid),
                 pendingValue: FeeAmount.value(f.pending_amount),
-                discountValue: FeeAmount.value(f.discount_given)))]
-
-            let payments = f.paid_details ?? []
-            let title = payments.count == 1 ? "1 \("payment".translated())" : "\(payments.count) \("payments".translated())"
-            let isExpanded = expanded.contains(index)
-            let visible = isExpanded ? payments : Array(payments.prefix(paymentPreviewCount))
-            for (i, p) in visible.enumerated() {
-                rows.append(.feePayment(OneViewReportFeePaymentItem(
-                    title: "\(money(p.paid_amount)) \("paid".translated())",
-                    date: date(p.paid_date),
-                    meta: "\("Given".translated()) \(money(p.amount_given)) · \("Discount".translated()) \(money(p.discount_amount)) · \("Balance".translated()) \(money(p.pending_amount))"),
-                    title: i == 0 ? title : nil))
-            }
-            if payments.count > paymentPreviewCount {
-                rows.append(.feeShowAll(feeIndex: index, count: payments.count, isExpanded: isExpanded))
-            }
-            let carried = f.carry_over_fee?.count ?? 0
-            if carried > 0 {
-                rows.append(.feeNote(carried == 1
-                                     ? "1 \("fee carried over from last year".translated())"
-                                     : "\(carried) \("fees carried over from last year".translated())"))
-            }
-            return rows
+                discountValue: FeeAmount.value(f.discount_given),
+                payments: history,
+                paymentCount: payments.count,
+                isHistoryOpen: openHistory.contains(index),
+                isExpanded: isExpanded,
+                carried: carried)
         }
     }
 
@@ -193,7 +364,7 @@ enum OneViewReportFeeBuilder {
             OneViewReportFeeDiscountItem(
                 type: T.clean(d.discount_type).isEmpty ? "Discount".translated() : T.clean(d.discount_type),
                 meta: [T.clean(d.fee_name), T.clean(d.fee_group_type_name), date(d.created_date)].filter { !$0.isEmpty }.joined(separator: " · "),
-                amount: "−\(money(d.discount_amount))")
+                amount: money(d.discount_amount))
         }
     }
 
